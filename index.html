@@ -245,8 +245,8 @@ document.getElementById('access-reset').addEventListener('click',()=>{toggles.fo
   sending=true;submit.disabled=true;submit.textContent='שולחים...';setStatus('','הפנייה נשלחת...');
   const ctrl=('AbortController' in window)?new AbortController():null;const timer=ctrl?setTimeout(()=>ctrl.abort(),12000):null;
   try{
-   /* text/plain avoids a CORS preflight for the Make webhook */
-   const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload),mode:'cors',signal:ctrl?ctrl.signal:undefined});
+   /* Form-encoded: no CORS preflight, and Make parses it into fields (text/plain arrives as one unparsed string) */
+   const res=await fetch(endpoint,{method:'POST',body:new URLSearchParams(payload),mode:'cors',signal:ctrl?ctrl.signal:undefined});
    if(!res.ok){const er=new Error('HTTP '+res.status);er.status=res.status;throw er;}
    setStatus('ok','הפנייה נשלחה. תודה! נחזור אליכם בהקדם.');form.reset();Object.keys(rules).forEach(n=>{form.elements[n].removeAttribute('aria-invalid');const er=document.getElementById('err-'+n);if(er)er.textContent='';});
   }catch(err){
