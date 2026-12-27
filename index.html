@@ -30,6 +30,7 @@ body.a11y-motion *,body.a11y-motion *:before,body.a11y-motion *:after{animation:
 .lead-form{display:grid;gap:13px;margin-top:24px}.lead-form label{display:grid;gap:6px;font-size:14px;font-weight:700}
 .lead-form input,.lead-form textarea{width:100%;border:1px solid #b9cfd5;border-radius:10px;padding:12px;background:#fff;color:#143345;font:inherit;direction:rtl}
 .lead-form input:focus-visible,.lead-form textarea:focus-visible{outline:3px solid #36cfa1;outline-offset:1px}
+.privacy-note{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--light);font-size:13px;line-height:1.6}.privacy-note p{margin:6px 0 0;font-size:13px;line-height:1.6}.privacy-note a{color:#08765f;text-decoration:underline}
 .lead-form .checkbox-label{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:12px;line-height:1.6}
 .lead-form .checkbox-label input{width:auto;margin-top:4px}.lead-form .btn{width:100%}
 .lead-form button[disabled]{opacity:.55;cursor:wait}.lead-close{border:1px solid #c9dbe0;border-radius:8px;background:#f3f8fa;color:#183d51;padding:7px 14px;float:left}
@@ -201,11 +202,14 @@ document.getElementById('access-reset').addEventListener('click',()=>{toggles.fo
 <label><span>כתובת אימייל <span aria-hidden="true">*</span></span><input aria-describedby="err-email" autocomplete="email" maxlength="160" name="email" required="" type="email"/><span class="field-error" id="err-email"></span></label>
 <label><span>מה תרצו לדעת?</span><textarea maxlength="1000" name="message" placeholder="אפשר לכתוב כאן כמה מילים (לא חובה)" rows="3"></textarea></label>
 <div aria-hidden="true" style="position:absolute;left:-9999px"><label>השאירו שדה זה ריק<input autocomplete="off" name="website" tabindex="-1" type="text"/></label></div>
-<label class="checkbox-label"><input aria-describedby="err-consent" name="consent" required="" type="checkbox"/> <span>אני מאשר/ת שתשתמשו בפרטים שמסרתי כדי ליצור איתי קשר בנוגע לפנייה זו. אין לשלוח מידע אישי רגיש.<span class="field-error" id="err-consent"></span></span></label>
+<div class="privacy-note" id="privacy-note"><strong>מה נעשה בפרטים שלך</strong>
+<p>הפרטים ישמשו רק כדי לחזור אליך בנוגע לפנייה, ויימחקו בתוך 30 יום. אין חובה למסור אותם, אבל בלעדיהם לא נוכל לחזור אליך.</p>
+<p>הם נשמרים בשירותי Google ו-Make, שהשרתים שלהם עשויים להיות מחוץ לישראל.</p>
+<p>האחראית לפרטים: פז הופרט ברק. לעיון, לתיקון או למחיקה: <a dir="ltr" href="mailto:pazh28@gmail.com">pazh28@gmail.com</a></p></div>
+<label class="checkbox-label"><input aria-describedby="privacy-note err-consent" name="consent" required="" type="checkbox"/> <span>קראתי, ואני מאשר/ת להשתמש בפרטים שלי כדי לחזור אליי ולשמור אותם כמו שכתוב כאן. אין לשלוח מידע אישי רגיש.<span class="field-error" id="err-consent"></span></span></label>
 <button class="btn btn-primary" id="lead-submit" type="submit">שליחת פנייה</button>
 <p aria-live="polite" class="form-status" id="lead-status" role="status"></p>
 </form>
-<p class="lead-note">הפרטים משמשים רק כדי לחזור אליכם בנוגע לפנייה.</p>
 </aside>
 <script>window.ADAR_SERVICE_LEADS_WEBHOOK_URL = "https://hook.us2.make.com/tx86khaikqqbwng2fc2hjplbbj7pz5nd";</script>
 <script>
