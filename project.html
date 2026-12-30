@@ -189,6 +189,19 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
 <section aria-labelledby="h3s">
   <p class="num">03</p>
   <h2 id="h3s">הארכיטקטורה</h2>
+  <p>שני תרשימים: איך העבודה נראתה לפני הפרויקט, ואיך היא נראית אחריו. בתרשים "אחרי" מסומן מה נבדק, מה עובד על נתוני דמה ומה מתוכנן.</p>
+  <div class="cards">
+    <article class="card">
+      <a href="img/rubric/diagram-as-is.png"><img class="shotimg" src="img/rubric/diagram-as-is.png" alt="תרשים AS-IS: הטכנאים מדווחים בטקסט חופשי, הדוח מגיע כקובץ Excel, ומישהו צריך לסכם ידנית, ולכן ברוב הימים הדוחות לא מסוכמים"></a>
+      <h3>AS-IS: המצב המקורי</h3>
+      <p>דיווח חופשי מהשטח, קובץ Excel יומי, וסיכום ידני שברוב הימים לא קורה.</p>
+    </article>
+    <article class="card">
+      <a href="img/rubric/diagram-to-be.png"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/rubric/diagram-to-be.png" alt="תרשים TO-BE: האפליקציה לטכנאים, שלושת ה-Flows והמייל היומי, הדשבורד, דף הנחיתה עם Make והבוטים, ושכבת הנתונים והידע, עם סימון של מה נבדק, מה על נתוני דמה ומה מתוכנן"></a>
+      <h3>TO-BE: אחרי השינויים</h3>
+      <p>כל רכיבי המערכת והקשרים ביניהם: דיווח, אוטומציה, הפצה, ניתוח, הצד הציבורי, ונתונים וידע.</p>
+    </article>
+  </div>
   <p>את הכלים בחרתי לפי השכבה שכל אחד משרת, ועם כלל אחד: נתוני לקוחות לא יוצאים מ-Microsoft 365 של החברה.</p>
   <div class="tw">
   <table>
@@ -311,6 +324,74 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
       <h3>הדשבורד</h3>
       <p>דשבורד ב-Data Studio: מה עשה כל טכנאי, כמה דוחות מלאים, למה קריאות לא נפתרו ואילו תקלות חוזרות. אפשר לסנן לפי טכנאי, אזור ותאריכים. הנתונים בגיליון Google Sheets עם נתוני דמה ושמות בדויים.</p>
       <p class="more"><span class="pill gap">נתוני דמה, לא מחובר לנתונים חיים</span></p>
+    </article>
+  </div>
+
+  <h3 style="margin-top:34px">תרשימי האוטומציה וסוכני הבינה</h3>
+  <p>לכל תרחיש יש תרשים, עם התנאים של המסננים ועם מטפלי השגיאות.</p>
+  <div class="cards">
+    <article class="card">
+      <a href="img/rubric/diagram-make-landing.png"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/rubric/diagram-make-landing.png" alt="תרשים תרחיש דף נחיתה ב-Make: Webhook, Router, מסנני טלפון סביר, פרטים לא תקינים, אימייל תקין, משתמש חדש ורישום חוזר, ומטפלי Retry ו-Skip ליד כל מודול"></a>
+      <h3>Make: דף נחיתה</h3>
+      <p>מהטופס ועד הגיליון והמיילים. ליד כל מסנן כתוב התנאי שלו, וליד כל מודול המטפל שלו (Retry או Skip).</p>
+    </article>
+    <article class="card">
+      <a href="img/rubric/diagram-make-telegram.png"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/rubric/diagram-make-telegram.png" alt="תרשים תרחיש הטלגרם ב-Make: Watch Updates, מסנן הודעת טקסט בלבד, Google Docs, Gemini 2.5 Flash ושליחה, עם Resume ו-Retry"></a>
+      <h3>Make: בוט הטלגרם</h3>
+      <p>הודעה, מסמך הידע, Gemini ותשובה. מסנן הודעת טקסט בלבד, שני Resume ו-Retry.</p>
+    </article>
+    <article class="card">
+      <a href="img/rubric/diagram-power-automate.png"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/rubric/diagram-power-automate.png" alt="תרשים Power Automate: Flow 01 קליטה, Flow 02 זמנים וביקורים, Flow 03 הצלבה ומייל, עם התנאים ומטפל השגיאות"></a>
+      <h3>Power Automate: Flows 01 עד 03</h3>
+      <p>קליטה, זמנים והמייל היומי, עם התנאים בכל שלב ועם התראת הכישלון של Flow 03.</p>
+    </article>
+    <article class="card">
+      <h3>שלושה סוכני בינה</h3>
+      <div class="tw"><table>
+        <thead><tr><th scope="col">הסוכן</th><th scope="col">למי</th><th scope="col">דרגה</th></tr></thead>
+        <tbody>
+          <tr><td>בוט הטלגרם</td><td>לקוחות פוטנציאליים. Make ו-Gemini</td><td>2</td></tr>
+          <tr><td>העוזר בדף הנחיתה</td><td>מבקרים באתר. Botpress</td><td>2</td></tr>
+          <tr><td>סוכן הדיווח</td><td>טכנאים באפליקציה. Base44</td><td>2</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:12px">לכל סוכן כתבתי תפקיד, הנחיות, מקורות ידע, גבולות גזרה, מה קורה כשאין תשובה, ואיך מעבירים לאדם. שלושתם בדרגה 2: תרחיש קבוע שבתוכו מודל. המייל היומי הוא לא סוכן, כי אין בו AI.</p>
+      <p class="more"><a class="golink" href="https://docs.google.com/document/d/1t0D6hZ5cpPpw6vxZOoJq0xB_Umk0YVYbM1zg7YLFuT4/view" target="_blank" rel="noopener">תיאור סוכני הבינה ↗</a> <span class="tags">(פתוח למרצה)</span></p>
+    </article>
+  </div>
+
+  <h3 style="margin-top:34px">נתונים, ידע ואסיסטנטים</h3>
+  <p>בסיס נתונים, מחברת ידע, שאלות נפוצות, קובץ מיומנות וארבעה אסיסטנטים שעזרו לי לבנות ולבדוק את הפרויקט.</p>
+  <div class="cards">
+    <article class="card">
+      <a class="live" href="https://airtable.com/appa1WAPHtAg3uZvF/shrtJ5LaKMIRvw9SZ" target="_blank" rel="noopener" aria-label="פתיחת בסיס הנתונים ב-Airtable (נפתח בלשונית חדשה)"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/rubric/air-reports.png" alt="בסיס הנתונים ב-Airtable: טבלת דוחות עם מספר דוח, אתר, לקוח, קו שירות וסוג דיווח, 230 רשומות, ולשוניות לטכנאים ולאתרים, על נתוני דמה"><span class="go" aria-hidden="true">פתיחת Airtable ↗</span></a>
+      <h3>בסיס הנתונים ב-Airtable</h3>
+      <p>שלוש טבלאות מקושרות: טכנאים, אתרים ודוחות, עם תצוגות כמו "לטיפול" ו"לפי טכנאי". 230 דוחות דמה.</p>
+      <p class="more"><span class="pill gap">נתוני דמה</span></p>
+    </article>
+    <article class="card">
+      <a href="img/rubric/nb-answer.png"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/rubric/nb-answer.png" alt="מחברת הידע: שאלה מה קורה כשהבוט בטלגרם לא יודע את התשובה, ותשובה מתוך מסמכי הפרויקט עם הפניה למקור"></a>
+      <h3>מחברת הידע (NotebookLM)</h3>
+      <p>כל מסמכי הפרויקט במחברת אחת. היא עונה רק מתוך המסמכים ומראה מאיפה כל תשובה, וכשהמידע לא נמצא בהם, היא אומרת את זה.</p>
+      <p class="more"><a href="img/rubric/nb-noanswer.png">כשאין תשובה במקורות</a> · <a class="golink" href="https://notebook.google.com/notebook/01cdf18f-6983-4055-bccd-a860db5eb1e6" target="_blank" rel="noopener">פתיחת המחברת ↗</a> <span class="tags">(למוזמנים בלבד)</span></p>
+    </article>
+    <article class="card">
+      <a href="img/rubric/skills.png"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/rubric/skills.png" alt="ארבעה אסיסטנטים ב-Gemini: שותף הפרויקט, מבקר תיק הפרויקט, כותב מיילים ללקוחות ו-adar-reply"></a>
+      <h3>ארבעה אסיסטנטים ב-Gemini</h3>
+      <p>שותף שעונה על שאלות על הפרויקט, מבקר שבודק משפטים מול המסמכים, כותב מיילים למנהלי שירות, ומנסח תשובות לפונים מהטופס.</p>
+      <div class="tgshots">
+        <figure><a href="img/rubric/partner.png"><img class="tgimg" src="img/rubric/partner.png" alt="שותף הפרויקט עונה שהחיסכון בזמן לא נמדד ושאין בקבצים נתון על מספר השעות"></a><figcaption>השותף: לא ממציא חיסכון</figcaption></figure>
+        <figure><a href="img/rubric/reviewer.png"><img class="tgimg" src="img/rubric/reviewer.png" alt="המבקר בודק את המשפט המערכת עובדת באופן מלא וחוסכת למנהל 80% מהזמן, ומסמן שהוא סותר את מסמכי הפרויקט"></a><figcaption>המבקר: תופס טענה לא נכונה</figcaption></figure>
+        <figure><a href="img/rubric/writer.png"><img class="tgimg" src="img/rubric/writer.png" alt="כותב המיילים מנסח מייל למנהל שירות על דוחות שמגיעים חסרים"></a><figcaption>כותב המיילים</figcaption></figure>
+        <figure><a href="img/rubric/reply.png"><img class="tgimg" src="img/rubric/reply.png" alt="adar-reply מנסח תשובה לפונה ששאל כמה זה עולה: מודה על הפנייה ומסביר שאין מחיר, כי זה פרויקט גמר ולא מוצר שנמכר"></a><figcaption>מענה לפונה מהטופס</figcaption></figure>
+      </div>
+      <p class="more"><a class="golink" href="https://docs.google.com/document/d/1zbxQoX7G08fDzgyuOeZKf5azaJSH6Z8n1hgsXcE1qac/view" target="_blank" rel="noopener">ההנחיות והבדיקות ↗</a> <span class="tags">(פתוח למרצה)</span></p>
+    </article>
+    <article class="card">
+      <h3>שאלות נפוצות וקובץ מיומנות</h3>
+      <p><b>שאלות נפוצות:</b> מה שלקוחות ומבקרים שואלים, עם תשובה קצרה לכל שאלה: על המערכת, מה כבר עובד, הטכנאים והאפליקציה, התחלה וקשר, ופרטיות. התשובות תואמות למסמכי הידע של שני הבוטים.</p>
+      <p><b>קובץ מיומנות (SKILL.md):</b> הנחיות למענה לפונה שהשאיר פרטים בטופס: מה לבדוק לפני שכותבים, מבנה התשובה, ומה עושים כשאין תשובה במסמך השאלות הנפוצות.</p>
+      <p class="more"><a class="golink" href="https://docs.google.com/document/d/1KbndimfGY_yOqTdEdGtGIJAkKJwPI94GVTEWZXSp0d8/view" target="_blank" rel="noopener">שאלות נפוצות ↗</a> · <a class="golink" href="https://drive.google.com/file/d/1cCAcct--z3iA89AkJW0IrKs-isLYdpRy/view" target="_blank" rel="noopener">SKILL.md ↗</a> <span class="tags">(פתוח למרצה)</span></p>
     </article>
   </div>
 
@@ -499,9 +580,11 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
     <a class="btn" href="https://adar-service-flow.base44.app">אפליקציית הדיווח</a>
     <a class="btn" href="https://datastudio.google.com/reporting/c628d610-cecf-47ce-ac40-e2f6ae231e95">הדשבורד</a>
     <a class="btn" href="https://t.me/AdarServiceAIbot">בוט הטלגרם</a>
+    <a class="btn" href="https://airtable.com/appa1WAPHtAg3uZvF/shrtJ5LaKMIRvw9SZ">בסיס הנתונים ב-Airtable</a>
     <a class="btn" href="https://pazh28barak.github.io/adar-service-ai/live-dashboard.html">מסך המעקב החי (הדמיה)</a>
     <a class="btn" href="https://pazh28barak.github.io/adar-service-ai/privacy.html">מדיניות הפרטיות</a>
   </div>
+  <p>כל התוצרים לפי סעיפי המחוון, עם קישור לכל אחד: <a class="golink" href="https://docs.google.com/document/d/1WTSNYH7rdS54FLNGE7lPCNEn5A7aJDdYeUvFt0VNAZg/view" target="_blank" rel="noopener">קישורים לפי המחוון ↗</a> <span class="tags">(פתוח למרצה)</span></p>
   <p class="muted">אין קישור למערכת עצמה, כי היא רצה בתוך Microsoft 365 של החברה. המייל והתהליכים מוצגים בצילומים בחלק 04.</p>
 </section>
 
