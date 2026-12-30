@@ -298,10 +298,12 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
       <h3>בוט טלגרם ללקוחות פוטנציאליים</h3>
       <p>לקוח ששוקל לקנות את המערכת שואל שאלה בטלגרם. תרחיש ב-Make קורא מסמך ידע ב-Google Docs, ו-Gemini מנסח תשובה קצרה בעברית. הבוט אומר מה זמין, מה עובד על נתוני דמה ומה הדמיה, ולא ממציא מחיר: על שאלת מחיר הוא מפנה לטופס. את הידע מעדכנים במסמך, בלי לגעת בתרחיש.</p>
       <p class="more"><span class="pill ok">נבדק</span> שאלות אמיתיות מטלגרם ב-27.12, כל תשובה תוך כ-2 שניות, וכיוון הטקסט בעברית אחרי התיקון.</p>
+      <p><b>פקודות:</b> בתפריט של הבוט יש שבע פקודות: ‎/start, ‎/about, ‎/status, ‎/demo, ‎/help, ‎/privacy ו-‎/contact. Router מפריד בין פקודה, שמקבלת תשובה קבועה בלי AI, לבין שאלה חופשית, שעוברת למסמך הידע ול-Gemini. פקודה לא מוכרת מקבלת את הודעת הפתיחה.</p>
+      <p class="more"><span class="pill ok">נבדק ב-30.12</span> שבע התשובות נשלחו בטלגרם, ושאלה חופשית עברה בתרחיש המלא. <span class="pill gap">לחיצה על פקודה בטלגרם מקצה לקצה עוד לא נבדקה</span></p>
       <p><b>טיפול בשגיאות:</b> הבוט מגיב רק להודעת טקסט (מסנן). אם קריאת מסמך הידע נכשלת, Resume ממשיך עם טקסט חלופי. אם Gemini נכשל, Resume שולח הודעת גיבוי. אם השליחה לטלגרם נכשלת, Retry מנסה שוב עד 3 פעמים, בהפרש של דקה. הרצות שלא הושלמו נשמרות (Store incomplete executions).</p>
       <p class="more"><span class="pill ok">נבדק ב-30.12</span> Resume על מסמך הידע, בתקלה שיצרתי בכוונה, ו-Retry בניתוק אמיתי מטלגרם, שנפתר בניסיון הראשון. <span class="pill gap">Resume על Gemini לא נבדק בתקלה</span></p>
       <div class="tgshots">
-        <figure class="wide"><a href="img/make-errors/telegram-error-handlers.png"><img class="tgimg" src="img/make-errors/telegram-error-handlers.png" alt="תרחיש הבוט ב-Make: מסנן הודעת טקסט בלבד, Resume אחרי Google Docs ואחרי Gemini, ו-Retry אחרי השליחה לטלגרם"></a><figcaption>מטפלי השגיאות בתרחיש הבוט</figcaption></figure>
+        <figure class="wide"><a href="img/telegram/telegram-commands-scenario.png"><img class="tgimg" src="img/telegram/telegram-commands-scenario.png" alt="תרחיש הבוט ב-Make: מסנן הודעת טקסט בלבד ו-Router עם שני מסלולים. פקודה שמתחילה ב-/ נשלחת בתשובה קבועה עם Retry. שאלה חופשית עוברת ל-Google Docs ול-Gemini, עם שני Resume ו-Retry"></a><figcaption>התרחיש: פקודות ושאלות חופשיות, עם מטפלי השגיאות</figcaption></figure>
         <figure class="wide"><a href="img/make-errors/telegram-retry-resolved.png"><img class="tgimg" src="img/make-errors/telegram-retry-resolved.png" alt="מסך Incomplete executions ב-Make: הרצה אחת מ-30.12 בסטטוס Resolved אחרי ניסיון אחד"></a><figcaption>ה-Retry עבד: ההרצה שנתקעה הושלמה (Resolved)</figcaption></figure>
       </div>
       <p class="more"><b>תיעוד משיחות אמיתיות בטלגרם (27.12):</b></p>
@@ -338,7 +340,7 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
     <article class="card">
       <a href="img/rubric/diagram-make-telegram.png"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/rubric/diagram-make-telegram.png" alt="תרשים תרחיש הטלגרם ב-Make: Watch Updates, מסנן הודעת טקסט בלבד, Google Docs, Gemini 2.5 Flash ושליחה, עם Resume ו-Retry"></a>
       <h3>Make: בוט הטלגרם</h3>
-      <p>הודעה, מסמך הידע, Gemini ותשובה. מסנן הודעת טקסט בלבד, שני Resume ו-Retry.</p>
+      <p>הודעה, מסמך הידע, Gemini ותשובה. מסנן הודעת טקסט בלבד, שני Resume ו-Retry. מאז נוסף מסלול פקודות, שרואים בצילום שבכרטיס הבוט.</p>
     </article>
     <article class="card">
       <a href="img/rubric/diagram-power-automate.png"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/rubric/diagram-power-automate.png" alt="תרשים Power Automate: Flow 01 קליטה, Flow 02 זמנים וביקורים, Flow 03 הצלבה ומייל, עם התנאים ומטפל השגיאות"></a>
