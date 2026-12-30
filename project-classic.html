@@ -107,6 +107,7 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
 .live{position:relative;display:block}.live .shotimg{cursor:pointer}.live .go{position:absolute;left:10px;bottom:22px;background:#0b8277;color:#fff;font-weight:bold;font-size:14px;padding:5px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}.live:hover .go,.live:focus-visible .go{background:#0b2336}.golink{font-weight:bold;color:var(--teal)}
 .tgshots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 4px}.tgshots figure{margin:0}.tgshots .wide{grid-column:1/-1}.tgshots img{width:100%;display:block;border:1px solid var(--border);border-radius:8px;cursor:zoom-in}.tgshots figcaption{font-size:13px;color:var(--muted);margin-top:4px}.card .tgshots{grid-template-columns:1fr}.tgshots{align-items:start}
 .logos{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:22px}.logos img{height:64px;width:auto;border-radius:10px}.logos img.adar{background:#fff;padding:4px 10px}
+.steps{background:#f3f8fa;border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:15px;line-height:1.6}.steps>b{display:block;color:var(--navy);margin-bottom:6px}.steps ol{margin:0;padding-inline-start:20px}.steps li{margin:4px 0}.steps ul{margin:3px 0;padding-inline-start:18px}.steps .err{display:inline-block;font-size:12.5px;border-radius:6px;padding:0 6px;margin-inline-start:4px;background:#fff4dc;color:#8a5a00;border:1px solid #ecd9a8}
 </style>
 </head>
 <body>
@@ -287,7 +288,15 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
     </article>
     <article class="card">
       <a href="img/make-errors/make-error-handlers.png"><img class="shotimg" style="object-fit:cover;object-position:left center" src="img/make-errors/make-error-handlers.png" alt="תרחיש הפניות ב-Make: Webhook ו-Router שמפצל לשני נתיבים. נתיב טלפון סביר: חיפוש בגיליון, ו-Router נוסף לפונה חדש (שמירה בגיליון ומייל) או לרישום חוזר (מייל). נתיב פרטים לא תקינים: Data store ומיילים. ליד כל מודול מטפל שגיאות Retry או Skip"></a>
-      <h3>תרחיש הפניות ב-Make</h3>
+<div class="steps"><b>מה התרחיש עושה, שלב אחר שלב</b><ol>
+<li><b>Webhook:</b> הטופס בדף הנחיתה שולח לתרחיש את פרטי הפנייה.</li>
+<li><b>Router</b> בודק את הפרטים ומפצל לשני נתיבים:<ul><li>"טלפון סביר": הטלפון מתחיל ב-0 או ב-‎+972 ואחריו 8 או 9 ספרות.</li><li>"פרטים לא תקינים": הטלפון לא בתבנית הזו, או שהאימייל לא בתבנית של כתובת מייל.</li></ul></li>
+<li><b>חיפוש בגיליון</b> (Google Sheets): האם הפונה כבר נרשם. <span class="err">Retry</span></li>
+<li><b>Router שני:</b><ul><li>"משתמש חדש" (החיפוש החזיר 0 תוצאות): שמירת שורה בגיליון <span class="err">Retry</span>, מייל התראה אליי <span class="err">Retry</span>, ומייל תודה לפונה <span class="err">Skip</span>.</li><li>"רישום חוזר" (יותר מ-0 תוצאות): מייל "פנייה חוזרת" אליי, בלי שורה חדשה. <span class="err">Skip</span></li></ul></li>
+<li><b>נתיב הפרטים הלא תקינים:</b> שמירה ב-Data store, כך שאותם פרטים נשמרים רק פעם ביום <span class="err">Skip</span>, מייל אליי על פרטים שגויים <span class="err">Retry</span>, ואם האימייל תקין, גם מייל לפונה שמבקש לתקן <span class="err">Skip</span>.</li>
+<li><b>כשיש תקלה:</b> Retry מנסה שוב עד 3 פעמים, כל 15 דקות. Skip מדלג על המייל, כדי שתקלה במייל לא תעצור את כל הפנייה. ריצות שלא הסתיימו נשמרות, כדי שאפשר יהיה להשלים אותן. ה-Retry כאן עוד לא נבדק בתקלה אמיתית.</li>
+</ol></div>
+            <h3>תרחיש הפניות ב-Make</h3>
       <p>מקבל את הטופס מדף הנחיתה ומפצל לשני נתיבים. כשהטלפון והאימייל תקינים, הוא בודק בגיליון אם הפונה כבר נרשם: פונה חדש נשמר בגיליון Google Sheets ומקבל מייל תודה, ומנהלת הפניות מקבלת עליו התראה במייל, ועל רישום חוזר נשלח מייל נפרד. כשהפרטים לא תקינים, הפנייה נשמרת ב-Data store (מאגר נתונים של Make) פעם אחת ביום, ונשלחת התראה.</p>
       <p><b>מטפלי שגיאות:</b> על החיפוש והשמירה בגיליון ועל ההתראה מוגדר Retry (שלושה ניסיונות נוספים, כל 15 דקות), ועל שאר המיילים Skip, כדי שתקלה במייל לא תעצור את כל הפנייה. התרחיש שומר ריצות שלא הסתיימו, כדי שאפשר יהיה להשלים אותן.</p>
       <p class="more"><span class="pill ok">נבדק</span> פנייה חדשה, התראה למנהלת ופנייה חוזרת מהדף החי. <span class="pill gap">Retry מוגדר, אבל לא נבדק בתקלה אמיתית</span></p>
@@ -295,7 +304,7 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
     </article>
     <article class="card">
       <a class="live" href="https://t.me/AdarServiceAIbot" target="_blank" rel="noopener" aria-label="פתיחת הבוט בטלגרם (נפתח בלשונית חדשה)"><img class="shotimg" src="img/telegram/telegram-make-run.png" alt="תרחיש ב-Make לבוט הטלגרם, בהרצה שהצליחה: Telegram Bot שמקבל הודעה (רק הודעות טקסט), Google Docs שקורא את מסמך הידע, Google Gemini AI שמנסח תשובה, ו-Telegram Bot ששולח אותה. ל-Gemini מחובר מטפל Resume"><span class="go" aria-hidden="true">פתיחת הבוט בטלגרם ↗</span></a>
-      <h3>בוט טלגרם ללקוחות פוטנציאליים</h3>
+<h3>בוט טלגרם ללקוחות פוטנציאליים</h3>
       <p>לקוח ששוקל לקנות את המערכת שואל שאלה בטלגרם. תרחיש ב-Make קורא מסמך ידע ב-Google Docs, ו-Gemini מנסח תשובה קצרה בעברית. הבוט אומר מה זמין, מה עובד על נתוני דמה ומה הדמיה, ולא ממציא מחיר: על שאלת מחיר הוא מפנה לטופס. את הידע מעדכנים במסמך, בלי לגעת בתרחיש.</p>
       <p class="more"><span class="pill ok">נבדק</span> שאלות אמיתיות מטלגרם ב-27.12, כל תשובה תוך כ-2 שניות, וכיוון הטקסט בעברית אחרי התיקון.</p>
       <p><b>פקודות:</b> בתפריט של הבוט יש שבע פקודות: ‎/start, ‎/about, ‎/status, ‎/demo, ‎/help, ‎/privacy ו-‎/contact. Router מפריד בין פקודה, שמקבלת תשובה קבועה בלי AI, לבין שאלה חופשית, שעוברת למסמך הידע ול-Gemini. פקודה לא מוכרת מקבלת את הודעת הפתיחה.</p>
@@ -306,6 +315,15 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
         <figure class="wide"><a href="img/telegram/telegram-commands-scenario.png"><img class="tgimg" src="img/telegram/telegram-commands-scenario.png" alt="תרחיש הבוט ב-Make: מסנן הודעת טקסט בלבד ו-Router עם שני מסלולים. פקודה שמתחילה ב-/ נשלחת בתשובה קבועה עם Retry. שאלה חופשית עוברת ל-Google Docs ול-Gemini, עם שני Resume ו-Retry"></a><figcaption>התרחיש: פקודות ושאלות חופשיות, עם מטפלי השגיאות</figcaption></figure>
         <figure class="wide"><a href="img/make-errors/telegram-retry-resolved.png"><img class="tgimg" src="img/make-errors/telegram-retry-resolved.png" alt="מסך Incomplete executions ב-Make: הרצה אחת מ-30.12 בסטטוס Resolved אחרי ניסיון אחד"></a><figcaption>ה-Retry עבד: ההרצה שנתקעה הושלמה (Resolved)</figcaption></figure>
       </div>
+      <div class="steps"><b>מה התרחיש עושה, שלב אחר שלב</b><ol>
+<li><b>Watch Updates:</b> הודעה חדשה לבוט בטלגרם מפעילה את התרחיש.</li>
+<li><b>מסנן "הודעת טקסט בלבד":</b> ממשיכים רק אם יש בהודעה טקסט. תמונה או מדבקה לא מפעילות את ה-AI.</li>
+<li><b>Router</b> מפריד בין שני סוגי הודעות:<ul><li>"פקודה": הטקסט מתחיל ב-/ (למשל ‎/status). הבוט שולח תשובה קבועה, בלי AI. <span class="err">Retry</span></li><li>"שאלה חופשית": כל הודעה אחרת עוברת לשלבים הבאים.</li></ul></li>
+<li><b>Google Docs:</b> קורא את מסמך הידע של הבוט. <span class="err">Resume: טקסט ידע חלופי</span></li>
+<li><b>Gemini 2.5 Flash:</b> מנסח תשובה קצרה בעברית, רק מתוך מסמך הידע ולפי ההנחיות שכתבתי לו. <span class="err">Resume: הודעת גיבוי</span></li>
+<li><b>שליחה בטלגרם:</b> התשובה חוזרת לשואל. <span class="err">Retry: 3 ניסיונות, כל דקה</span></li>
+<li><b>כשיש תקלה:</b> Resume ממשיך עם תשובה חלופית במקום לעצור, ו-Retry מנסה לשלוח שוב. ריצות שלא הסתיימו נשמרות.</li>
+</ol></div>
       <p class="more"><b>תיעוד משיחות אמיתיות בטלגרם (27.12):</b></p>
       <div class="tgshots">
         <figure><a href="img/telegram/tg-price.png"><img class="tgimg" src="img/telegram/tg-price.png" alt="שיחה בטלגרם: כמה עולה המוצר? הבוט עונה שאין לו מחירון ומפנה לטופס בדף הנחיתה"></a><figcaption>שאלת מחיר: מפנה לטופס</figcaption></figure>
