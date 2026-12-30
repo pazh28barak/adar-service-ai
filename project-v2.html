@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adar Service AI · דף הפרויקט</title>
+<style>
+:root{--navy:#0b2336;--navy2:#103c59;--ink:#163447;--muted:#56707d;--teal:#0b8277;--teal-l:#36cfa1;--mint:#dbfaf0;--light:#f3f8fa;--border:#dce8ed;--amber:#8a5a00;--amber-bg:#fff6e0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Segoe UI",sans-serif;color:var(--ink);background:var(--light);line-height:1.75;font-size:17px}
+a{color:#0a6674;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.skip{position:absolute;right:-999px}.skip:focus{right:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+.draft{background:var(--amber-bg);border-bottom:2px solid #e6c27a;color:#4d3500;font-size:15px}
+.draft .wrap{padding-top:14px;padding-bottom:14px}
+.draft summary{cursor:pointer;font-weight:bold}
+.draft ol{margin:8px 0 0;padding-right:22px}
+header.hero{background:var(--navy);color:#fff;padding:56px 0 44px}
+.eyebrow{color:var(--teal-l);font-weight:bold;letter-spacing:.3px;margin:0 0 6px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.15;margin:0 0 14px}
+.lead{font-size:clamp(18px,2.2vw,22px);max-width:760px;margin:0 0 18px;color:#e6f2f6}
+.meta{color:#b9cfd9;font-size:15px;margin:0}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px;padding:0;list-style:none;counter-reset:s}
+.flow li{background:var(--navy2);border:1px solid #1d5578;border-radius:14px;padding:14px 16px;counter-increment:s}
+.flow li::before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal-l);color:var(--navy);font-weight:bold;margin-left:8px;font-size:14px}
+.flow b{display:block;margin-top:6px}
+.flow.three{grid-template-columns:repeat(3,1fr)}
+.flow span{color:#cfe1e8;font-size:15px}
+main section{padding:46px 0;border-bottom:1px solid var(--border)}
+.num{color:var(--teal);font-weight:bold;font-size:15px;margin:0}
+h2{font-size:30px;margin:2px 0 14px;color:var(--navy)}
+h3{margin:0 0 6px;color:var(--navy);font-size:19px}
+section>h3{margin-top:22px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px}
+.stat strong{display:block;font-size:30px;color:var(--navy);line-height:1.2}
+.stat span{font-size:14px;color:var(--muted)}
+.stat.key{background:var(--amber-bg);border-color:#d9a640}.stat.key strong{color:#9c2d31}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;font-size:16px}
+th,td{text-align:right;padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--navy2);color:#fff}
+td:first-child{font-weight:bold;white-space:nowrap}
+.tw{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:18px}
+.card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px}
+.shot{border:2px dashed #9fb8c4;border-radius:10px;aspect-ratio:16/10;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:14px;padding:12px;margin-bottom:12px;background:var(--light)}
+.shotimg{width:100%;aspect-ratio:16/10;object-fit:contain;background:#f7f7f7;border:1px solid var(--border);border-radius:10px;margin-bottom:12px}
+.more{font-size:14px;margin:8px 0 0}.more a{margin-inline-end:8px}
+.where{font-size:13px;color:var(--teal);font-weight:bold;margin:6px 0 0}
+.gap{background:var(--amber-bg);color:var(--amber);border:1px dashed #d9a640;border-radius:6px;padding:1px 6px;font-size:.92em}
+.gapbox{background:var(--amber-bg);border:1px dashed #d9a640;border-radius:12px;padding:12px 14px;color:#4d3500;font-size:15px;margin-top:12px}
+.pill{display:inline-block;font-size:13px;border-radius:99px;padding:1px 10px;margin-inline-start:6px;vertical-align:middle}
+.ok{background:var(--mint);color:#075e46}.dev{background:#e8eef8;color:#26467a}.p2{background:#f1e8f7;color:#5b2f7a}
+.lesson{background:#fff;border:1px solid var(--border);border-right:5px solid var(--teal);border-radius:12px;padding:16px 18px;margin-top:14px}
+.lesson .learn{margin:6px 0 0;font-weight:bold;color:var(--navy)}
+.prompt{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:14px}
+.prompt pre{white-space:pre-wrap;font-family:inherit;background:var(--light);border-radius:10px;padding:12px;margin:10px 0 0;font-size:15px}
+.tags{font-size:13px;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.btn{display:inline-block;background:var(--navy2);color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px}
+.btn.off{background:#c9d6dc;color:#3d5561}
+footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
+@media(max-width:760px){.flow{grid-template-columns:1fr 1fr}td:first-child{white-space:normal}}
+@media(max-width:460px){.flow{grid-template-columns:1fr}}
+.shotimg{cursor:zoom-in}
+#lb{position:fixed;inset:0;background:#061420;padding:58px 8px 8px;z-index:50}
+#lb[hidden]{display:none}
+#lbWrap{width:100%;height:100%;overflow:auto;display:flex}
+#lb img{margin:auto;background:#fff;border-radius:6px;cursor:zoom-in;display:block}
+#lb.fit img{width:100%;height:100%;object-fit:contain;background:transparent}
+#lb:not(.fit) img{cursor:zoom-out;max-width:none;max-height:none;flex:none;height:auto}
+#lbBar{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;flex-wrap:wrap}
+#lbBar button{background:#fff;color:#0b2336;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:bold;cursor:pointer}
+#lbBar .hint{color:#cfe3ea;font-size:14px;align-self:center;margin-inline-start:auto}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0;text-align:right}
+.ba-side{border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ba-before{background:#fff;border:1px solid #e6c9c9}
+.ba-after{background:#fff;border:2px solid #36cfa1}
+.ba-label{font-size:13px;font-weight:700;border-radius:99px;padding:2px 12px;align-self:flex-start}
+.ba-before .ba-label{background:#fdecea;color:#9c2d31}
+.ba-after .ba-label{background:#dbfaf0;color:#075e46}
+.ba h4{margin:0;font-size:18px;color:#0b2336}
+.ba-raw{border:1px solid #c9d9cf;border-radius:8px;overflow:hidden;font-size:12px;position:relative;max-height:250px}
+.ba-raw table{width:100%;border-collapse:collapse}
+.ba-raw th{background:#1d6f42;color:#fff;font-weight:700;padding:4px 6px;text-align:right;white-space:nowrap}
+.ba-raw td{padding:4px 6px;border-bottom:1px solid #e3ebe6;color:#36505c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.ba-raw tr:nth-child(even) td{background:#f6faf7}
+.ba-raw::after{content:"";position:absolute;inset:auto 0 0 0;height:70px;background:linear-gradient(transparent,#fff)}
+.ba-more{font-size:13px;color:#9c2d31;font-weight:700}
+.ba-mail{border:1px solid #dce8ed;border-radius:10px;overflow:hidden;font-size:14px}
+.ba-mail-head{background:#0b2336;color:#fff;padding:8px 12px;font-size:13px}
+.ba-mail-head b{display:block;font-size:14px}
+.ba-alert{background:#fff4dc;border-bottom:1px solid #ecd9a8;padding:10px 12px}
+.ba-alert b{color:#9c2d31}
+.ba-alert ol{margin:6px 0 0;padding-inline-start:20px;color:#163447}
+.ba-alert li{margin:3px 0}
+.ba-alert em{font-style:normal;color:#075e46}
+.ba-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 12px}
+.ba-kpis div{background:#f3f8fa;border-radius:8px;padding:6px;text-align:center;font-size:12px;color:#56707d}
+.ba-kpis strong{display:block;font-size:18px;color:#0b2336}
+.ba-cap{font-size:14px;color:#56707d;margin:0}
+.ba-note{font-size:13px;color:#56707d;margin:4px 0 0}
+@media(max-width:800px){.ba{grid-template-columns:1fr}}
+.live{position:relative;display:block}.live .shotimg{cursor:pointer}.live .go{position:absolute;left:10px;bottom:22px;background:#0b8277;color:#fff;font-weight:bold;font-size:14px;padding:5px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}.live:hover .go,.live:focus-visible .go{background:#0b2336}.golink{font-weight:bold;color:var(--teal)}
+.tgshots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 4px}.tgshots figure{margin:0}.tgshots .wide{grid-column:1/-1}.tgshots img{width:100%;display:block;border:1px solid var(--border);border-radius:8px;cursor:zoom-in}.tgshots figcaption{font-size:13px;color:var(--muted);margin-top:4px}.card .tgshots{grid-template-columns:1fr}.tgshots{align-items:start}
+.logos{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:22px}.logos img{height:64px;width:auto;border-radius:10px}.logos img.adar{background:#fff;padding:4px 10px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style id="v2css">
+/* ===== v2: chapter design ===== */
+body.v2{--gold:#e0a91b;--navy:#0b2336;--deep:#071827;--teal:#0b8277;--teal-l:#36cfa1;--bg:#eef4f7;font-family:Heebo,Arial,"Segoe UI",sans-serif;background:var(--bg);font-size:17px}
+body.v2.ready header.hero,body.v2.ready main>section{display:none}
+body.v2.ready .chap.on{display:block!important;animation:v2in .35s ease}
+@keyframes v2in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){body.v2.ready .chap.on{animation:none}}
+
+/* top bar */
+#v2top{position:sticky;top:0;z-index:30;background:var(--deep);color:#fff;box-shadow:0 6px 24px rgba(4,16,26,.25)}
+#v2top .row{max-width:1240px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:14px}
+#v2top .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:17px;white-space:nowrap}
+#v2top .brand img{height:34px;width:auto;border-radius:7px}
+#v2top .sp{flex:1}
+#v2top .pos{color:#9fc0cf;font-size:14px;white-space:nowrap}
+#v2pres{background:transparent;color:#cfe3ea;border:1px solid #2b4a5e;border-radius:99px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+#v2pres[aria-pressed="true"]{background:var(--gold);color:var(--deep);border-color:var(--gold);font-weight:700}
+/* stepper */
+#v2steps{max-width:1240px;margin:0 auto;padding:0 22px 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;list-style:none}
+#v2steps::-webkit-scrollbar{display:none}
+#v2steps li{flex:1 0 auto}
+#v2steps a{display:flex;align-items:center;gap:8px;text-decoration:none;color:#b8cfda;padding:7px 12px 9px;border-radius:10px;font-size:14.5px;white-space:nowrap;position:relative}
+#v2steps a .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid #3c5b6e;font-size:12.5px;font-weight:700;color:#9fc0cf;flex:none}
+#v2steps a:hover{background:#0f2a3d;color:#fff}
+#v2steps a.done .n{background:#1b4a5c;border-color:#1b4a5c;color:var(--teal-l)}
+#v2steps a.on{background:#123247;color:#fff;font-weight:700}
+#v2steps a.on .n{background:var(--teal-l);border-color:var(--teal-l);color:var(--deep)}
+#v2steps a.on::after{content:"";position:absolute;inset:auto 12px 2px 12px;height:3px;border-radius:3px;background:var(--teal-l)}
+#v2steps .t{display:none;font-size:11.5px;color:var(--gold);font-weight:700;margin-inline-start:2px}
+body.pres #v2steps .t{display:inline}
+#v2bar{height:3px;background:#0f2a3d}#v2bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal-l),var(--gold));transition:width .35s}
+
+/* chapter shell */
+body.v2 main.wrap,body.v2 .chapwrap{max-width:1100px}
+body.v2.ready main>section{border:0;padding:34px 0 10px}
+.chead{display:flex;align-items:flex-end;gap:18px;margin:6px 0 22px;flex-wrap:wrap}
+.chead .big{font-size:76px;line-height:.8;font-weight:900;color:transparent;-webkit-text-stroke:2px var(--teal);letter-spacing:-2px}
+.chead .ttl{flex:1;min-width:240px}
+.chead .of{color:var(--teal);font-weight:700;font-size:14px;margin:0 0 2px}
+body.v2 .chead h2{font-size:clamp(30px,4vw,44px);font-weight:900;margin:0;line-height:1.1}
+.chead .say{display:none;background:#fff8e6;border:1px solid #f0d38a;color:#5b4200;border-radius:12px;padding:8px 14px;font-size:14.5px;max-width:420px}
+.chead .say b{color:#8a5a00}
+body.pres .chead .say{display:block}
+body.v2 .num{display:none}
+.v2nav{display:flex;justify-content:space-between;gap:12px;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--border)}
+.v2nav a{display:flex;flex-direction:column;gap:2px;text-decoration:none;border-radius:14px;padding:12px 18px;min-width:180px;border:1px solid var(--border);background:#fff;color:var(--navy)}
+.v2nav a small{color:var(--muted);font-size:13px}
+.v2nav a b{font-size:17px}
+.v2nav a.next{background:var(--navy);color:#fff;border-color:var(--navy);text-align:left;margin-inline-start:auto}
+.v2nav a.next small{color:#9fc0cf}
+.v2nav a:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(11,35,54,.12)}
+.keys{color:var(--muted);font-size:13px;text-align:center;margin:6px 0 26px}
+.keys kbd{background:#fff;border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-family:inherit}
+
+/* overview */
+body.v2 header.hero{background:radial-gradient(1200px 500px at 85% -10%,#15476a 0,transparent 60%),linear-gradient(160deg,#0b2336,#071827);padding:46px 0 40px;border-radius:0 0 28px 28px}
+body.v2 header.hero .wrap{max-width:1100px}
+body.v2 header.hero h1{font-size:clamp(40px,6.4vw,72px);font-weight:900;letter-spacing:-1px}
+body.v2 .lead{font-size:clamp(18px,2.1vw,22px);max-width:800px}
+.ovk{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 0}
+.ovk div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 16px}
+.ovk strong{display:block;font-size:38px;font-weight:900;line-height:1.05;color:#fff}
+.ovk span{font-size:14px;color:#b9cfd9}
+.ovk div.hot strong{color:var(--gold)}
+.ovsrc{color:#8fb0bf;font-size:13px;margin:8px 0 0}
+body.v2 .flow.three li{cursor:pointer;transition:transform .15s,border-color .15s;background:rgba(16,60,89,.75)}
+body.v2 .flow.three li:hover{transform:translateY(-2px);border-color:var(--teal-l)}
+body.v2 .flow.three li .go2{display:block;margin-top:8px;color:var(--teal-l);font-size:14px;font-weight:700}
+.ovstart{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.ovstart a{background:var(--teal-l);color:var(--deep);font-weight:800;text-decoration:none;border-radius:12px;padding:12px 22px}
+.ovstart a.sec{background:transparent;color:#fff;border:1px solid #3c5b6e;font-weight:500}
+.ovmap{max-width:1100px;margin:26px auto 0;padding:0 22px}
+.ovmap h3{font-size:20px}
+.ovgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px}
+.ovgrid a{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;transition:transform .15s,box-shadow .15s}
+.ovgrid a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,35,54,.10)}
+.ovgrid a b{color:var(--navy);font-size:16.5px}
+.ovgrid a .n{color:var(--teal);font-weight:900;font-size:22px;line-height:1}
+.ovgrid a span{font-size:14px;color:var(--muted);line-height:1.5}
+
+/* path switcher (architecture) + filter chips (built) */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px;align-items:center}
+.chips .lbl{color:var(--muted);font-size:14px;margin-inline-end:4px}
+.chips button{font:inherit;font-size:14.5px;background:#fff;border:1px solid var(--border);color:var(--navy);border-radius:99px;padding:6px 14px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.chips button .c{display:inline-block;min-width:20px;margin-inline-start:6px;border-radius:99px;background:var(--bg);color:var(--navy);font-size:12px;padding:0 6px}
+.chips button[aria-pressed="true"] .c{background:var(--teal-l);color:var(--deep)}
+.pathnote{background:#fff;border:1px solid var(--border);border-right:5px solid var(--teal-l);border-radius:12px;padding:10px 14px;margin:8px 0 14px;font-size:15.5px;min-height:46px}
+body.v2 table tr{transition:opacity .2s,background .2s}
+body.v2 table tr.dim{opacity:.28}
+body.v2 table tr.hit td{background:#effcf6}
+body.v2 th{background:var(--navy)}
+.card.hide{display:none}
+body.v2 .card{border-radius:18px;transition:box-shadow .15s}
+body.v2 .card:hover{box-shadow:0 12px 28px rgba(11,35,54,.09)}
+.subtabs{display:flex;gap:4px;background:#dfe9ee;border-radius:14px;padding:4px;margin:8px 0 18px;width:fit-content;max-width:100%;overflow-x:auto}
+.subtabs button{font:inherit;font-size:15px;border:0;background:transparent;color:var(--navy);border-radius:10px;padding:8px 16px;cursor:pointer;white-space:nowrap}
+.subtabs button[aria-selected="true"]{background:#fff;font-weight:700;box-shadow:0 2px 6px rgba(11,35,54,.12)}
+.subpanel[hidden]{display:none}
+body.v2 .lesson{border-right-color:var(--gold);border-radius:16px}
+body.v2 h3{font-weight:800}
+
+/* presenter timer */
+#v2timer{display:none;position:fixed;left:16px;bottom:16px;z-index:40;background:var(--deep);color:#fff;border-radius:14px;padding:8px 14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);align-items:center;gap:10px}
+body.pres #v2timer{display:flex}
+#v2timer b{font-size:20px;font-variant-numeric:tabular-nums;color:var(--teal-l)}
+#v2timer b.over{color:#ff8a80}
+#v2timer button{font:inherit;font-size:12.5px;background:#123247;color:#cfe3ea;border:0;border-radius:8px;padding:4px 10px;cursor:pointer}
+
+@media(max-width:900px){.ovk,.ovgrid{grid-template-columns:1fr 1fr}#v2top .pos{display:none}#v2steps .lab{display:none}#v2steps a.on .lab{display:inline}}
+@media(max-width:520px){.chead .big{font-size:54px}.v2nav a{min-width:0;flex:1}#v2top .brand span{display:none}.ovgrid{grid-template-columns:1fr}}
+@media print{#v2top,.v2nav,.keys,#v2timer{display:none!important}body.v2.ready header.hero,body.v2.ready main>section{display:block!important}}
+
+</style>
+</head>
+<body class="v2">
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+
+
+<header class="hero">
+  <div class="wrap">
+    <div class="logos"><img src="img/logos/adar-service-ai-dark.png" alt="הלוגו של Adar Service AI: מערכת תומכת החלטה למערך השירות" width="432" height="129"><img class="adar" src="img/logos/adar-from-video-lowres.png" alt="הלוגואים של אדר: Adar Thermal Systems ו-Adar Thermal Solutions" width="435" height="123"></div>
+    <p class="eyebrow">פורטפוליו · פרויקט הגמר בקורס מיישמי AI ואוטומציה</p>
+    <h1>Adar Service AI</h1>
+    <p class="lead">מערכת שנותנת למנהל השירות תמונה אמיתית של מה שקורה בשטח: סיכום יומי של כל הדוחות, דיווח מלא מהטכנאים, ומסך מעקב עם AI שמראה איפה כל טכנאי נמצא, מה הוא עושה ולאן כדאי לשלוח אותו.</p>
+    <p class="meta">פז ברק · אדר מזגנים · אוגוסט 2026 עד ינואר 2027</p>
+    <ol class="flow three" aria-label="שלוש הבעיות והפתרון לכל אחת">
+      <li><b>להבין מה קורה בשטח</b><span>סיכום יומי אוטומטי של כל הדוחות במייל אחד. Power Automate, נבדק על דוח אמיתי.</span></li>
+      <li><b>דיווח מלא מהטכנאים</b><span>אפליקציית דיווח קולי ששואלת על כל מה שחסר, וטבלה מרוכזת אחת. עובדת ב-Base44, על נתוני דמה.</span></li>
+      <li><b>מסך מעקב משולב AI</b><span>מיקום, זמני נסיעה וטיפול, מה חסר, אתר קרוב וסידור עבודה יומי. הדמיה על נתונים בדויים.</span></li>
+    </ol>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+<section aria-labelledby="h1s">
+  <p class="num">01</p>
+  <h2 id="h1s">הבעיה</h2>
+  <p>אדר מזגנים מתקינה ומתחזקת מערכות קירור לאתרי תקשורת ולאתרים לא מאוישים, בפריסה ארצית. בכל יום הטכנאים מדווחים על הביקורים שלהם, והדיווחים מגיעים כקובץ Excel מתוך מערכת פנימית שאין לה ממשק חיצוני (API).</p>
+  <p>הפרויקט עונה על שלוש בעיות:</p>
+  <h3>1. המנהל לא מבין מה קורה בשטח</h3>
+  <p>המנהל צריך לדעת מה כל טכנאי עשה היום ואיפה אפשר לשפר. בשביל זה מישהו צריך לספור ביקורים, לחשב שעות עבודה, לזהות דוחות כפולים, לבדוק לאיזה לקוח שייך כל אתר ולקרוא את ההערות של כל טכנאי כדי למצוא קריאה שלא נסגרה. לפי ההערכה שלנו, סיכום כזה לוקח שעות, ולפעמים חצי יום. בגלל זה ברוב הימים הדוחות לא מסוכמים בכלל: סומכים על מה שהטכנאים מדווחים וממשיכים כרגיל.</p>
+  <h3>2. הטכנאים לא מדווחים טוב, ולכן אין תמונה נכונה</h3>
+  <p>הדוחות נכתבים כטקסט חופשי קצר, בלי מבנה קבוע. חסרים בהם פרטים כמו סוג התקלה, מה נמצא באתר, איזה חלק חסר ומה צריך להביא בביקור הבא, ולפעמים כמה דוחות מתארים את אותו ביקור. כשלא מבינים מה יש בשטח, יש הרבה טעויות, ולא ברור איפה אפשר להשתפר. גם סיכום מושלם לא יגיד מה באמת קרה אם הדיווח לא מלא.</p>
+  <h3>3. אין מסך מעקב שנותן תמונה רגעית</h3>
+  <p>אין מקום אחד שמראה עכשיו, בזמן אמת: איפה כל טכנאי נמצא, כמה זמן הנסיעה שלו אמורה לקחת, כמה זמן כל תקלה אמורה לקחת, אם הטיפול הצליח ומה חסר, ואם יש אתר קרוב שאפשר להגיע אליו באותו יום. בלי זה אי אפשר לסדר את יום העבודה בצורה נכונה ויעילה. הדוגמה הבולטת: כשהסתכלנו על התקלות החוזרות, ראינו שרבות מהן קורות כי ברכב של הטכנאי לא היה החלק שהיה צריך להחליף. מסך כזה, עם AI שמפענח כל דיווח מהשטח ברגע שהוא מגיע, היה שולח את הטכנאי הנכון כבר בפעם הראשונה.</p>
+  <p class="muted">הפיילוט עונה על בעיה 1. אפליקציית הדיווח הקולי והטבלה המרוכזת עונות על בעיה 2. מסך המעקב, עם המפה וכלי ה-AI, עונה על בעיה 3 (ראו "איך המוצר ייראה בסוף" בפרק 04).</p>
+  <p><b>ההבדל במבט אחד:</b> כך נראה אותו יום עבודה בלי הסיכום היומי ועם הסיכום.</p>
+<div class="ba" role="group" aria-label="השוואה: מה המנהל רואה בלי הסיכום היומי ועם הסיכום היומי">
+  <div class="ba-side ba-before">
+    <span class="ba-label">בלי הסיכום היומי</span>
+    <h4>קובץ של 22 שורות</h4>
+    <div class="ba-raw" aria-label="דוגמה לדוח הגולמי"><table><thead><tr><th>שעה</th><th>טכנאי</th><th>אתר</th><th>הערות הטכנאי</th></tr></thead><tbody><tr><td>08:05</td><td>טכנאי א׳</td><td>10231</td><td>הגעתי, ניקוי פילטרים. עובד</td></tr><tr><td>08:40</td><td>טכנאי ב׳</td><td>10457</td><td>מזגן לא מקרר, צריך לחזור</td></tr><tr><td>09:10</td><td>טכנאי ג׳</td><td>11082</td><td>טופל</td></tr><tr><td>09:25</td><td>טכנאי א׳</td><td>10231</td><td>המשך ביקור, בדיקת לחצים</td></tr><tr><td>10:02</td><td>טכנאי ד׳</td><td>12310</td><td>אין גישה לאתר, השער נעול</td></tr><tr><td>10:30</td><td>טכנאי ה׳</td><td>10988</td><td>החלפת קבל. תקין</td></tr><tr><td>11:15</td><td>טכנאי ו׳</td><td>11745</td><td>לא ניתן לסיים, חסר חלק</td></tr><tr><td>11:50</td><td>טכנאי ב׳</td><td>10600</td><td>בדיקה שגרתית</td></tr></tbody></table></div>
+    <p class="ba-more">ועוד 14 שורות כאלה...</p>
+    <p class="ba-cap">המנהל צריך לקרוא כל שורה כדי להבין מה קרה: אילו דוחות כפולים, איזו תקלה לא נסגרה, ומה צריך לעשות. ברוב הימים אין לזה זמן.</p>
+  </div>
+  <div class="ba-side ba-after">
+    <span class="ba-label">עם הסיכום היומי</span>
+    <h4>מייל אחד, והחשוב בראש</h4>
+    <div class="ba-mail">
+      <div class="ba-mail-head"><b>סיכום שירות יומי · 02.11</b>נשלח אוטומטית למנהל</div>
+      <div class="ba-alert"><b>3 קריאות דורשות טיפול:</b><ol><li>אתר 10457: המזגן לא מקרר. <em>לתאם ביקור חוזר.</em></li><li>אתר 12310: אין גישה לאתר. <em>לתאם גישה עם הלקוח.</em></li><li>אתר 11745: חסר חלק. <em>לשלוח טכנאי עם החלק.</em></li></ol></div>
+      <div class="ba-kpis"><div><strong>22</strong>דוחות</div><div><strong>20</strong>ביקורים</div><div><strong>6</strong>טכנאים</div><div><strong>9</strong>תקלות</div></div>
+    </div>
+    <p class="ba-cap">בשנייה אחת המנהל יודע מה דורש ממנו טיפול היום. 22 הדוחות כבר אוחדו ל-20 ביקורים, וכל קריאה פתוחה מגיעה עם פעולה מומלצת.</p>
+  </div>
+</div>
+<p class="ba-note">הדוגמה עם שמות ומספרי אתרים בדויים. המספרים 22, 20, 6, 9 ו-3 לקוחים מהדוח האמיתי של 02.11.2025, ונבדקו מול ספירה ידנית.</p>
+</section>
+
+<section aria-labelledby="h2s">
+  <p class="num">02</p>
+  <h2 id="h2s">הפתרון</h2>
+  <p>שלושה תהליכים אוטומטיים ב-Power Automate, בתוך Microsoft 365 של החברה, שהופכים את הדוח היומי למייל ניהולי אחד. הגרסה הראשונה (פיילוט) עובדת בלי AI ובלי רישוי נוסף, כדי שאפשר יהיה לסמוך על המספרים לפני שמוסיפים AI.</p>
+  <ol>
+    <li><b>Flow 01, קליטה:</b> קורא את הדוח, בודק שהקובץ תקין ושומר כל דוח פעם אחת בטבלת היסטוריית הביקורים (Service Visits).</li>
+    <li><b>Flow 02, זמנים:</b> מחשב משך לכל ביקור, ומאחד דוחות של אותו ביקור כך שלא ייספרו כחפיפה.</li>
+    <li><b>Flow 03, המייל:</b> מצליב כל ביקור למאסטר האתרים, מזהה קריאות שלא נסגרו לפי מילים בהערות הטכנאי ("לא ניתן", "אין גישה"), ושולח מייל עם 10 מדדים, קריאות לבדיקה עם פעולה מומלצת, סיכום לפי טכנאי, פילוחים ובדיקות תקינות נתונים.</li>
+  </ol>
+  <p>לצד המערכת נבנו אפליקציית דיווח קולי לטכנאים, דשבורד ב-Data Studio, הדמיה של מסך המעקב, ודף נחיתה עם טופס פנייה, בוט שיחה, בוט טלגרם ללקוחות, סרטון ומצגת.</p>
+  <p class="muted">
+    מה המצב היום:
+    <span class="pill ok">נבדק</span> Flow 01, Flow 02 ומייל Flow 03 מול דוח אמיתי, וגם ההפעלה האוטומטית: העלאת קובץ חדש מפעילה את התהליך
+    <br><span class="pill ok">פועל על נתוני דמה</span> אפליקציית הדיווח והדשבורד ב-Data Studio
+    <br><span class="pill ok">פועל</span> טופס הפניות ב-Make, בוט השיחה בדף ובוט הטלגרם
+    <br><span class="pill p2">הדמיה</span> מסך המעקב
+    <br><span class="pill p2">שלב 2</span> סיווג AI במייל, Power BI ב-Teams וסוכן שאלות
+  </p>
+</section>
+
+<section aria-labelledby="h3s">
+  <p class="num">03</p>
+  <h2 id="h3s">הארכיטקטורה</h2>
+  <p>את הכלים בחרתי לפי השכבה שכל אחד משרת, ועם כלל אחד: נתוני לקוחות לא יוצאים מ-Microsoft 365 של החברה.</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th scope="col">שכבה</th><th scope="col">כלים</th><th scope="col">מה הם עושים</th></tr></thead>
+    <tbody>
+      <tr><td>תכנון</td><td>Word, Claude (תרשים BPMN), Napkin</td><td>דף תכנון עם מפת דרך, תרשים תהליך (BPMN: תרשים תהליך עסקי בשלושה נתיבים) ומסמך בחירת כלים.</td></tr>
+      <tr><td>קליטה</td><td>Excel, OneDrive / SharePoint</td><td>הדוח היומי (18 עמודות, A עד R) מועלה לתיקייה ייעודית, כי למערכת המקור אין API.</td></tr>
+      <tr><td>אוטומציה</td><td>Power Automate</td><td>שלושה Flows עם מחברים רגילים בלבד: קליטה, חישוב זמנים, הצלבה ומייל. בלי פעולת HTTP, שדורשת רישיון Premium.</td></tr>
+      <tr><td>נתונים</td><td>טבלאות Excel (דוחות טכנאים, מאסטר אתרים), רשימת SharePoint (Service Visits)</td><td>מאסטר האתרים הוא מקור האמת. מספר אתר נשמר כטקסט, כדי לא לאבד אפסים מובילים.</td></tr>
+      <tr><td>הפצה</td><td>Outlook</td><td>מייל HTML יומי למנהל הלקוחות. הוא קורא מייל, ולא צריך לפתוח אפליקציה.</td></tr>
+      <tr><td>ממשק</td><td>HTML, GitHub Pages</td><td>דף נחיתה שמציג את הפרויקט, עם הצהרת נגישות.</td></tr>
+      <tr><td>פניות מהדף</td><td>Make, Google Sheets, Gmail</td><td>הטופס בדף הנחיתה שולח את הפנייה ל-Webhook (כתובת שמקבלת נתונים) של תרחיש ב-Make, שבודק כפילויות ופרטים לא תקינים, שומר בגיליון ושולח מייל, עם מטפלי שגיאות (Retry ו-Skip). כאן Make מתאים, כי מדובר בפניות מהאתר הציבורי ולא בנתוני לקוחות של החברה.</td></tr>
+      <tr><td>דיווח מהשטח</td><td>Base44, טבלת Excel מרוכזת</td><td>הטכנאי מדווח בקול באפליקציה, והאפליקציה מייצאת את הדוחות לקובץ Excel אחד, עם אותן עמודות של הדוח היומי. היום הייצוא ידני והנתונים בדויים. במוצר הסופי כל דוח מלא יישמר אוטומטית בטבלה מרוכזת ב-OneDrive של החברה, וממנה יקראו המייל, הדשבורד והבוט.</td></tr>
+      <tr><td>שיחה</td><td>Botpress</td><td>רכיב שיחה בדף שעונה מתוך מסמך ידע, ומבדיל בין מה שנבדק למה שמתוכנן.</td></tr>
+      <tr><td>בוט ללקוחות</td><td>Telegram, Make, Google Docs, Gemini</td><td>בוט טלגרם שעונה ללקוחות פוטנציאליים מתוך מסמך ידע ב-Google Docs. Make מעביר את השאלה ל-Gemini ומחזיר תשובה קצרה בעברית.</td></tr>
+      <tr><td>תוכן</td><td>Claude, Google Flow, ElevenLabs, Canva, PowerPoint, Napkin</td><td>סרטון של 54 שניות עם דמויות בדויות שנוצרו ב-Google Flow (Veo 3.1 Lite ו-Nano Banana 3), קריינות בעברית (ElevenLabs) ועריכה בקוד, לוגו, מצגת של 14 שקפים ותרשים תהליך.</td></tr>
+      <tr><td>ניתוח</td><td>Data Studio, Google Sheets</td><td>דשבורד על נתוני דמה: מה עשה כל טכנאי, דוחות מלאים, קריאות שלא נפתרו ותקלות חוזרות. בשלב 2: Power BI כלשונית ב-Teams, אחרי חודש של נתונים.</td></tr>
+      <tr><td>עבודה עם AI</td><td>Claude</td><td>אפיון, בחירת כלים, בניית ביטויים ב-Power Automate, בדיקת מספרים וניסוח. בשלב 2 AI יסווג את הערות הטכנאים, דרך AI Builder בתוך Power Automate, שדורש Credits בתשלום (Microsoft מעבירה את המדידה ל-Copilot Credits, ראו דף התכנון).</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section aria-labelledby="h4s">
+  <p class="num">04</p>
+  <h2 id="h4s">מה בניתי</h2>
+  <p>תוצר אחד מכל תחנה בדרך. בכל הצילומים השמות, מספרי האתרים והלקוחות בדויים או מטושטשים.</p>
+  <div class="cards">
+    <article class="card">
+      <a href="img/roadmap.png"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/roadmap.png" alt="מפת הדרך מדף התכנון: שלושת ה-Flows נבדקו, מה נבנה לצד האוטומציה (אפליקציית הדיווח והדשבורד על נתוני דמה, בוט הטלגרם ללקוחות פעיל, מסך המעקב כהדמיה), אימות הפיילוט כצעד הבא, ושלב 2"></a>
+      <h3>דף התכנון ובחירת הכלים</h3>
+      <p>מה נכנס לפיילוט ומה נדחה לשלב 2, ארבעה קריטריונים לאימות הפיילוט, ולכל רכיב כלי, עלות ונימוק מול חלופות. מפת הדרך עודכנה ב-27.12: שלושת ה-Flows נבדקו, לצדם נבנו האפליקציה, הדשבורד, בוט הטלגרם והדמיית מסך המעקב, והצעד הבא הוא אימות הפיילוט.</p>
+    </article>
+    <article class="card">
+      <a href="img/spec/spec-one-page.png"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/spec/spec-one-page.png" alt="אפיון בדף אחד של Adar Service AI: הבעיה, המדד (זמן הסיכום הידני), המצב היום, המצב המתוכנן עם סטטוס לכל שלב, סקיצת מסך דיווח הביקור בשלושה מצבים (שגיאה, הצלחה, המתנה), וטבלה של מה יכול להשתבש"></a>
+      <h3>אפיון בדף אחד</h3>
+      <p>הבעיה, המדד, המצב היום, המצב המתוכנן, סקיצת המסך עם שגיאה, הצלחה והמתנה, ומה קורה כשמשהו משתבש. בכל שלב כתוב אם הוא נבדק, עובד על נתוני דמה או מתוכנן.</p>
+      <p class="more">עוד: <a href="img/spec/screen-sketch.png">סקיצת המסך בשלושת המצבים</a> · <a class="golink" href="https://drive.google.com/file/d/1iRUcBoEpMclizQDG87mhTZkcUt1gdMkW/view" target="_blank" rel="noopener">הדף כ-PDF ↗</a></p>
+    </article>
+    <article class="card">
+      <a href="img/bpmn.png"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/bpmn.png" alt="תרשים BPMN של הפיילוט בשלושה נתיבים: מעלה הדוח, Power Automate עם שלושת ה-Flows ונקודות ההחלטה, ומנכ"ל או מנהל שירות שמקבל את המייל ומטפל בקריאות. הערות בסגול מסמנות את מה שישתנה בשלב 2"></a>
+      <h3>תרשים התהליך</h3>
+      <p>מהעלאת הדוח ועד שהמנהל מטפל בקריאות הפתוחות, עם שלוש נקודות החלטה: הקובץ תקין? יש דוחות חדשים? יש קריאות לבדיקה?</p>
+    </article>
+    <article class="card">
+      <a href="img/flow01.png"><img class="shotimg" src="img/flow01.png" alt="Flow 01 ב-Power Automate: טריגר כשנוצר קובץ חדש בתיקייה, קריאת השורות מטבלת האקסל, ולולאה שעוברת על כל דוח"></a>
+      <h3>Flow 01: קליטה ומניעת כפילויות</h3>
+      <p>קורא את הדוח ושומר כל דוח פעם אחת ב-Service Visits.</p>
+    </article>
+    <article class="card">
+      <a href="img/flow02.png"><img class="shotimg" src="img/flow02.png" alt="Flow 02 ב-Power Automate: קריאת הביקורים מרשימת SharePoint, שלושה משתנים, ולולאה עם תנאי שמעדכנת כל ביקור"></a>
+      <h3>Flow 02: זמנים וביקורים</h3>
+      <p>מחשב משך לכל ביקור, ומאחד כמה דוחות של אותו ביקור. 22 דוחות הם 20 ביקורים.</p>
+    </article>
+    <article class="card">
+      <a href="img/flow03-scope-all.png"><img class="shotimg" src="img/flow03-scope-all.png" alt="Flow 03 ב-Power Automate: הפעלה ידנית, קריאת דוחות הטכנאים, קריאת מאסטר האתרים, ובלוק אחד שבונה ושולח את המייל היומי. הבלוק פתוח ומוצג בארבעה חלקים זה לצד זה: פעולות שבונות רשימות, ספירות וטבלאות, ובסוף שליחת המייל"></a>
+      <h3>Flow 03: הצלבה ומייל</h3>
+      <p>מצליב מול 8,375 שורות במאסטר האתרים, ובונה את המייל ב-43 פעולות בלי AI: סינון, בחירת שדות, חישובים וטבלאות.</p>
+      <p class="more">המבנה הכללי: <a href="img/flow03.png">הבלוק סגור</a></p>
+    </article>
+    <article class="card">
+      <a href="img/mail/mail-overview.png"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/mail/mail-overview.png" alt="ראש המייל היומי מ-02.11.2025: טבלת תמונת מצב עם 22 דוחות, 20 ביקורים, 6 טכנאים, 9 קריאות תקלה, 3 קריאות לבדיקה, 9 דוחות עם החלפת חלקים ו-20:01 שעות עבודה"></a>
+      <h3>המייל היומי</h3>
+      <p>10 מדדים, קריאות לבדיקה עם פעולה מומלצת, סיכום לפי טכנאי, פילוח לפי סוג דיווח וקו שירות, חלקים שהוחלפו ובדיקות תקינות נתונים. הצילומים מהמייל האמיתי של 02.11.2025, עם שמות הטכנאים, האתרים והמספרים מטושטשים.</p>
+      <p class="more">חלקים נוספים מהמייל: <a href="img/mail/mail-to-check.png">קריאות לבדיקה</a><a href="img/mail/mail-by-technician.png">לפי טכנאי</a><a href="img/mail/mail-by-type.png">לפי סוג</a><a href="img/mail/mail-by-service-line.png">לפי קו שירות</a><a href="img/mail/mail-parts.png">חלקים שהוחלפו</a><a href="img/mail/mail-office-notes.png">הערות משרד ובדיקות תקינות</a><a href="img/mail/mail-all-reports.png">פירוט מלא</a></p>
+    </article>
+    <article class="card">
+      <a class="live" href="https://adar-service-flow.base44.app" target="_blank" rel="noopener" aria-label="פתיחת האפליקציה (נפתח בלשונית חדשה)"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/app/visit-screen-previous-card.png" alt="מסך דיווח ביקור באפליקציה, על נתוני דמה: ביקור פתוח באתר 00123 של טכנאי א׳, כרטיס מהביקור הקודם באתר עם מה שנמצא אז, וכפתור סיום ביקור נעול כי חסרים 8 שדות חובה, וכפתור לא ניתן להשלים את הביקור"><span class="go" aria-hidden="true">פתיחת האפליקציה ↗</span></a>
+      <h3>אפליקציית הדיווח הקולי לטכנאים</h3>
+      <p>הטכנאי מדווח על הביקור בקול, ה-AI מחלץ מהדיווח את השדות, ושואל שאלות המשך על כל מה שחסר: סטטוס, חלקים שהוחלפו, סיבה אם לא נפתר. כך הדוח מגיע שלם עוד לפני שהוא מגיע למייל.</p>
+      <p>נבנתה ב-Base44 ועובדת על נתוני דמה: ההקלטה הקולית נבדקה בטלפון, ה-AI ממלא את השדות מהדיווח ושואל על כל שדה חסר, ו"סיום ביקור" נשאר נעול עד שהדוח מלא. טכנאי רואה רק את הביקורים שלו, ומסך המנהל פתוח רק למנהלים.</p>
+      <p><b>מה נוסף בעדכון האחרון:</b> סגירה חריגה כשאי אפשר להשלים את הביקור (למשל שער נעול), סטטוס בטקסט חופשי, שדות חדשים (סוג מזגן, סוג תקלה, מה נמצא, מה לזכור לביקור הבא), וכרטיס "מהביקור הקודם באתר" שמראה לטכנאי מה קרה שם בפעם הקודמת. בנוסף, האפליקציה דוחה תשובות סתמיות: תשובה שלא קשורה לשדה (למשל "תפוציפס" כסוג תקלה) לא מתקבלת והטכנאי נשאל שוב. אחרי דחייה שנייה התשובה נשמרת, אבל מסומנת "תשובה חשודה" במסך המנהל, כדי שהטכנאי לא ייתקע. <span class="gap">בבדיקה: מצלמה בטלפון</span></p>
+      <p><b>לאן הדוח הולך:</b> הדוחות יוצאים לקובץ Excel אחד, עם אותן 18 עמודות של דוח הטכנאים היומי ועוד 3 עמודות חדשות. כך Power Automate יכול לקרוא אותם כמו את הדוח הקיים, ובמקום טקסטים חופשיים יש טבלה אחת שאפשר לספור ולסנן. <span class="pill p2">הייצוא בנוי, קובץ הייצוא עוד לא נבדק</span> <span class="pill p2">שמירה אוטומטית בטבלה: השלב הבא</span></p>
+      <p class="more">עוד מהאפליקציה: <a href="img/app/manager-screen.png">מסך המנהל</a><a href="img/final/final-excel.png">הטבלה המרוכזת בהדמיה</a></p>
+    </article>
+    <article class="card">
+      <a class="live" href="https://pazh28barak.github.io/adar-service-ai/" target="_blank" rel="noopener" aria-label="פתיחת דף הנחיתה (נפתח בלשונית חדשה)"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/landing.png" alt="ראש דף הנחיתה של Adar Service AI: הכותרת רואים את הצוות בשטח, מנהלים אותו טוב יותר, כפתור להשארת פרטים וסרטון התדמית של אדר"><span class="go" aria-hidden="true">פתיחת דף הנחיתה ↗</span></a>
+      <h3>דף הנחיתה ורכיב השיחה</h3>
+      <p>דף שמציג את Adar Service AI למנהלי שירות: הבעיה, ההשוואה בין יום בלי סיכום ליום עם סיכום, הצצה למוצר, וטופס פנייה שמחובר ל-Make. בפינת הדף יש רכיב שיחה ב-Botpress שעונה מתוך מסמך ידע.</p>
+      <p class="more"><a class="golink" href="https://pazh28barak.github.io/adar-service-ai/" target="_blank" rel="noopener">לנסות את הבוט ואת הטופס בדף החי ↗</a></p>
+    </article>
+    <article class="card">
+      <a href="img/make-errors/make-error-handlers.png"><img class="shotimg" style="object-fit:cover;object-position:left center" src="img/make-errors/make-error-handlers.png" alt="תרחיש הפניות ב-Make: Webhook ו-Router שמפצל לשני נתיבים. נתיב טלפון סביר: חיפוש בגיליון, ו-Router נוסף לפונה חדש (שמירה בגיליון ומייל) או לרישום חוזר (מייל). נתיב פרטים לא תקינים: Data store ומיילים. ליד כל מודול מטפל שגיאות Retry או Skip"></a>
+      <h3>תרחיש הפניות ב-Make</h3>
+      <p>מקבל את הטופס מדף הנחיתה ומפצל לשני נתיבים. כשהטלפון והאימייל תקינים, הוא בודק בגיליון אם הפונה כבר נרשם: פונה חדש נשמר בגיליון Google Sheets ומקבל מייל תודה, ומנהלת הפניות מקבלת עליו התראה במייל, ועל רישום חוזר נשלח מייל נפרד. כשהפרטים לא תקינים, הפנייה נשמרת ב-Data store (מאגר נתונים של Make) פעם אחת ביום, ונשלחת התראה.</p>
+      <p><b>מטפלי שגיאות:</b> על החיפוש והשמירה בגיליון ועל ההתראה מוגדר Retry (שלושה ניסיונות נוספים, כל 15 דקות), ועל שאר המיילים Skip, כדי שתקלה במייל לא תעצור את כל הפנייה. התרחיש שומר ריצות שלא הסתיימו, כדי שאפשר יהיה להשלים אותן.</p>
+      <p class="more"><span class="pill ok">נבדק</span> פנייה חדשה, התראה למנהלת ופנייה חוזרת מהדף החי. <span class="pill gap">Retry מוגדר, אבל לא נבדק בתקלה אמיתית</span></p>
+      <p class="more">הפניות נשמרות אוטומטית בגיליון Google Sheets פרטי, שלא משותף כי יש בו פרטים אישיים. מה הפונה מקבל: <a href="img/make-email.png">מייל התודה</a></p>
+    </article>
+    <article class="card">
+      <a class="live" href="https://t.me/AdarServiceAIbot" target="_blank" rel="noopener" aria-label="פתיחת הבוט בטלגרם (נפתח בלשונית חדשה)"><img class="shotimg" src="img/telegram/telegram-make-run.png" alt="תרחיש ב-Make לבוט הטלגרם, בהרצה שהצליחה: Telegram Bot שמקבל הודעה (רק הודעות טקסט), Google Docs שקורא את מסמך הידע, Google Gemini AI שמנסח תשובה, ו-Telegram Bot ששולח אותה. ל-Gemini מחובר מטפל Resume"><span class="go" aria-hidden="true">פתיחת הבוט בטלגרם ↗</span></a>
+      <h3>בוט טלגרם ללקוחות פוטנציאליים</h3>
+      <p>לקוח ששוקל לקנות את המערכת שואל שאלה בטלגרם. תרחיש ב-Make קורא מסמך ידע ב-Google Docs, ו-Gemini מנסח תשובה קצרה בעברית. הבוט אומר מה זמין, מה עובד על נתוני דמה ומה הדמיה, ולא ממציא מחיר: על שאלת מחיר הוא מפנה לטופס. את הידע מעדכנים במסמך, בלי לגעת בתרחיש.</p>
+      <p class="more"><span class="pill ok">נבדק</span> שאלות אמיתיות מטלגרם ב-27.12, כל תשובה תוך כ-2 שניות, וכיוון הטקסט בעברית אחרי התיקון. <span class="pill gap">הודעת הגיבוי כשה-AI נכשל (Resume) לא נבדקה</span></p>
+      <p class="more"><b>תיעוד משיחות אמיתיות בטלגרם (27.12):</b></p>
+      <div class="tgshots">
+        <figure><a href="img/telegram/tg-price.png"><img class="tgimg" src="img/telegram/tg-price.png" alt="שיחה בטלגרם: כמה עולה המוצר? הבוט עונה שאין לו מחירון ומפנה לטופס בדף הנחיתה"></a><figcaption>שאלת מחיר: מפנה לטופס</figcaption></figure>
+        <figure><a href="img/telegram/telegram-chat-tracking.png"><img class="tgimg" src="img/telegram/telegram-chat-tracking.png" alt="שיחה בטלגרם: אפשר כבר לראות איפה כל טכנאי? הבוט עונה שמסך המעקב הוא הדמיה ושמיקום אמיתי יגיע מ-GPS אחרי חיבור למערכת החברה"></a><figcaption>מיקום הטכנאים: אומר שזו הדמיה</figcaption></figure>
+        <figure class="wide"><a href="img/telegram/telegram-chat-answers.png"><img class="tgimg" src="img/telegram/telegram-chat-answers.png" alt="שתי שאלות בטלגרם: מה המנהל מקבל במייל היומי, והאם המערכת מזהה תקלות חוזרות, עם התשובות של הבוט"></a><figcaption>המייל היומי ותקלות חוזרות</figcaption></figure>
+        <figure><a href="img/telegram/tg-vs-excel.png"><img class="tgimg" src="img/telegram/tg-vs-excel.png" alt="שיחה בטלגרם: במה זה שונה מאקסל או מקבוצת וואטסאפ? הבוט מסביר שהסיכום מחושב אוטומטית ושהאפליקציה שואלת על מה שחסר, ומציין שקובץ האקסל היומי עדיין מועלה ידנית"></a><figcaption>במה זה שונה מאקסל או מוואטסאפ</figcaption></figure>
+        <figure><a href="img/telegram/tg-privacy.png"><img class="tgimg" src="img/telegram/tg-privacy.png" alt="שיחה בטלגרם: איפה נשמרים הפרטים שלי ואיך מוחקים אותם? הבוט מפרט את Google Sheets, Gmail ו-Make, היסטוריית ההרצות ל-7 ימים, ואת הכתובת לבקשת מחיקה, ושפרטים נמחקים בתוך 30 יום"></a><figcaption>פרטיות: איפה נשמר המידע ואיך מוחקים</figcaption></figure>
+      </div>
+    </article>
+    <article class="card">
+      <video class="shotimg" style="cursor:auto;object-fit:cover" controls preload="none" playsinline poster="img/video-poster.jpg" src="https://pazh28barak.github.io/adar-service-ai/adar-service-ai-intro.mp4" aria-label="סרטון ההיכרות של Adar Service AI, 54 שניות"></video>
+      <h3>הסרטון והמצגת</h3>
+      <p class="more"><a class="golink" href="https://drive.google.com/file/d/1nVh8uiSy5wEzrjWQQ1QfM2nBZzreFsOi/view" target="_blank" rel="noopener">פתיחת המצגת ↗</a> · <a class="golink" href="https://pazh28barak.github.io/adar-service-ai/adar-service-ai-intro.mp4" target="_blank" rel="noopener">הסרטון במסך מלא ↗</a></p>
+      <p>סרטון של 54 שניות על הבעיה והפתרון. האנשים בו בדויים ונוצרו ב-AI ב-Google Flow, הקריינות ב-ElevenLabs (קריינות: elevenlabs.io), ומסך המעקב מסומן בו כהדמיה. לצדו מצגת של 14 שקפים עם מפת סטטוס: נבדק, עובד על נתוני דמה, שלב 2.</p>
+    </article>
+    <article class="card">
+      <a class="live" href="https://datastudio.google.com/reporting/c628d610-cecf-47ce-ac40-e2f6ae231e95" target="_blank" rel="noopener" aria-label="פתיחת הדשבורד (נפתח בלשונית חדשה)"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/dashboard-datastudio.png" alt="דשבורד ב-Data Studio על נתוני דמה: מסננים לטכנאי, אזור ותאריכים, חמישה מדדים (230 דוחות, 86.52% דוחות מלאים, 83.48% נפתרו בביקור, 56 תקלות חוזרות, 72 דקות בממוצע לביקור), טבלה של מה עשה כל טכנאי, וגרפים של סיבות לקריאות שלא נפתרו, תקלות חוזרות לפי סוג ומגמה שבועית"><span class="go" aria-hidden="true">פתיחת הדשבורד ↗</span></a>
+      <h3>הדשבורד</h3>
+      <p>דשבורד ב-Data Studio: מה עשה כל טכנאי, כמה דוחות מלאים, למה קריאות לא נפתרו ואילו תקלות חוזרות. אפשר לסנן לפי טכנאי, אזור ותאריכים. הנתונים בגיליון Google Sheets עם נתוני דמה ושמות בדויים.</p>
+      <p class="more"><span class="pill gap">נתוני דמה, לא מחובר לנתונים חיים</span></p>
+    </article>
+  </div>
+
+  <h3 style="margin-top:34px">איך המוצר ייראה בסוף</h3>
+  <p>הדמיה של המוצר הסופי, על נתונים בדויים בלבד. היא לא מערכת פעילה. בניתי אותה כדי להראות למנהל את התוצאה לפני שבונים, כדי שיתקן ויאשר. זה מסך המעקב שעונה על הבעיה השלישית. הוא מראה איפה כל טכנאי נמצא, מה הוא עושה, זמן צפוי מול זמן בפועל, אם הטיפול הצליח ומה חסר, ומה הבא בתור. כלי ה-AI בו: תובנת היום, פענוח של כל דיווח מהשטח ברגע שהוא מגיע, המלצה את מי לשלוח לכל תקלה, הצעה לסידור עבודה יעיל יותר, ובוט שעונה על שאלות. ארבעה מסכים:</p>
+  <div class="cards">
+    <article class="card">
+      <a class="live" href="https://pazh28barak.github.io/adar-service-ai/live-dashboard.html" target="_blank" rel="noopener" aria-label="פתיחת מסך המעקב החי (נפתח בלשונית חדשה)"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/final/live-dashboard.png" alt="מסך המעקב החי בהדמיה: מפה עם רכבי הטכנאים שנוסעים בין אתרים, שעון היום המדומה, רשימת דיווחים מהשטח והמלצה את מי לשלוח לתקלה"><span class="go" aria-hidden="true">פתיחת מסך המעקב ↗</span></a>
+      <h3>מסך המעקב החי</h3>
+      <p>גרסה זזה של מסך המנהל. יום עבודה מדומה רץ לבד במהירות מוגברת: הרכבים נוסעים על המפה, נפתחות תקלות, ומתעדכנים זמני הגעה, איחורים וסידור הביקורים. כל זה מחושב בקוד, לא ב-AI. הפענוח של הדיווחים והתשובות לשאלות הם כאן דוגמה לפי כללים פשוטים, בלי AI, וזה כתוב במסך עצמו.</p>
+      <p class="more"><span class="pill p2">הדמיה</span> <span class="pill gap">נתונים בדויים</span></p>
+    </article>
+    <article class="card">
+      <a href="img/final/final-manager.png"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/final/final-manager.png" alt="מסך המנהל בהדמיה: תובנת היום, מדדים, מפת ישראל עם רכבי הטכנאים והתקלות הפתוחות, ולצידה שלושת הטכנאים הקרובים לתקלה שנבחרה ואם החלק ברכב שלהם. מתחת: קריאות פתוחות, חלקים שחסרו ברכב וסיכום לפי טכנאי"></a>
+      <h3>מסך המנהל</h3>
+      <p>מפת רכבים ותקלות. לחיצה על תקלה מראה את שלושת הטכנאים הקרובים, זמן הנסיעה, אם החלק ברכב שלהם ואת מי כדאי לשלוח. מתחת: מעקב רגעי לכל טכנאי, פענוח AI של הדיווחים מהשטח, סידור עבודה מוצע, וחלקים שחסרו ברכבים.</p>
+    </article>
+    <article class="card">
+      <a href="img/final/final-technician.png"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/final/final-technician.png" alt="מסך הטכנאי בהדמיה, בטלפון: המיקום שלו, התקלות הפתוחות לפי מרחק, סימון אם החלק נמצא ברכב, וכפתור להתחלת ביקור ודיווח בקול"></a>
+      <h3>מסך הטכנאי</h3>
+      <p>הטכנאי רואה איפה הוא נמצא ואת התקלות הקרובות אליו לפי מרחק. לכל תקלה: האם החלק ברכב, ואם לא, לאסוף מהמחסן. משם הוא נכנס לדיווח הקולי.</p>
+    </article>
+    <article class="card">
+      <a href="img/final/final-excel.png"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/final/final-excel.png" alt="הטבלה המרוכזת בהדמיה: מסלול מהדיווח הקולי, לדוח מלא, לשורה בטבלת Excel ולדשבורד. טבלה ירוקה בסגנון Excel עם שורה לכל דוח, והשוואה בין דוח חופשי של היום לשורה מובנית"></a>
+      <h3>הטבלה המרוכזת</h3>
+      <p>כל דוח מהאפליקציה נכנס כשורה. מתחת יש השוואה: דוח חופשי כמו היום, מול שורה מובנית שאפשר לנתח.</p>
+    </article>
+    <article class="card">
+      <a href="img/final/final-bot.png"><img class="shotimg" style="object-fit:cover;object-position:top" src="img/final/final-bot.png" alt="עוזר השירות בהדמיה: שאלות כמו מי הכי קרוב לאתר ואילו חלקים חסרו ברכבים, עם תשובות שמציינות את המקור"></a>
+      <h3>עוזר השירות</h3>
+      <p>בוט שעונה רק מתוך נתוני השירות, מציין מקור, ואומר כשאין לו מידע. מסומן כ-AI.</p>
+    </article>
+  </div>
+  <p class="muted">מה עוד חסר כדי לבנות את זה באמת: מקור נתונים למלאי החלקים בכל רכב, וחיבור למיקום הרכבים מ-OfficeTrack.</p>
+
+  <h3 style="margin-top:34px">ספריית ההנחיות לשלב ה-AI</h3>
+  <p>הפיילוט עובד בלי AI. ההנחיות האלה נכתבו מראש לשלב 2, לכל מקום בתהליך שבו AI ייכנס, כך שכשיהיו Credits אפשר יהיה לחבר אותן בלי לשנות את מבנה ה-Flows. <strong>הן עוד לא הורצו על נתוני החברה.</strong> לכל אחת: למה נועדה, מה בודקים כשמריצים אותה לראשונה, והטקסט המלא.</p>
+
+  <article class="prompt">
+    <h3>1. סיווג סטטוס הקריאה מתוך הערת הטכנאי</h3>
+    <p class="tags">סיווג · AI Builder · פלט: שורה אחת · משתנים: [הערת הטכנאי]</p>
+    <p>יחליף את מילות המפתח ("לא ניתן", "אין גישה"). מילות מפתח מפספסות ניסוח אחר, למשל "אחזור מחר עם החלק".</p>
+    <p class="muted">מה בודקים בהרצה הראשונה: שהסיווג מזהה את אותן 3 קריאות שמילות המפתח מצאו בדוח של 02.11.2025, ולא מפספס אף אחת.</p>
+<pre>אתה מסווג דיווחים של טכנאי מיזוג אוויר.
+קרא את הערת הטכנאי, והחזר שורה אחת בפורמט:
+סטטוס ; סיבה בחמש מילים לכל היותר
+הסטטוס הוא אחד משלושה בלבד: נפתר / נפתר חלקית / לבדיקה
+"לבדיקה" = הטכנאי לא סיים, חסר חלק, אין גישה לאתר, או שצריך ביקור נוסף.
+אם ההערה לא ברורה, סווג "לבדיקה". אל תנחש שהתקלה נפתרה.
+הערת הטכנאי: [הערת הטכנאי]</pre>
+  </article>
+
+  <article class="prompt">
+    <h3>2. חלקים שהיו חסרים ברכב</h3>
+    <p class="tags">ניתוח · פלט: טבלה · משתנים: [הערות היום]</p>
+    <p>נולדה מהתובנה שרבות מהתקלות החוזרות קורות כי החלק לא היה ברכב. המטרה: לדעת אילו חלקים להוסיף למלאי הרכבים.</p>
+    <p class="muted">מה בודקים: שכל חלק בטבלה מופיע מילה במילה בהערה, ושלא נוספו חלקים מהידע הכללי של המודל.</p>
+<pre>לפניך הערות של טכנאים מיום עבודה אחד.
+מצא רק הערות שבהן כתוב שחסר חלק, שצריך להזמין חלק, או שהטכנאי יחזור עם חלק.
+החזר טבלה: שם החלק כפי שכתוב בהערה ; כמה פעמים הופיע ; מספרי הדיווחים
+אל תוסיף חלק שלא כתוב במפורש בהערה.
+אם אין הערות כאלה, כתוב: "לא דווחו חלקים חסרים היום".
+ההערות: [הערות היום]</pre>
+  </article>
+
+  <article class="prompt">
+    <h3>3. פעולה מומלצת לקריאה פתוחה</h3>
+    <p class="tags">המלצה · פלט: שורה אחת · משתנים: [הערת הטכנאי] ; [סוג הדיווח]</p>
+    <p>היום הפעולה המומלצת במייל נבחרת לפי כלל קבוע. ההנחיה בוחרת אותה מתוך ההערה עצמה, אבל רק מרשימה סגורה.</p>
+    <p class="muted">מה בודקים: שהתשובה תמיד אחת מארבע הפעולות, גם כשההערה ארוכה או לא ברורה.</p>
+<pre>אתה מנהל שירות בחברת מיזוג אוויר.
+לפי הערת הטכנאי וסוג הדיווח, בחר פעולה אחת מהרשימה הבאה בלבד:
+לתאם ביקור חוזר עם חלק ; לתאם גישה מול הלקוח ; לברר עם הטכנאי ; לעדכן את הלקוח שהטיפול הושלם
+החזר את הפעולה, ואחריה נימוק של שורה אחת שמבוסס רק על מה שכתוב בהערה.
+הערת הטכנאי: [הערת הטכנאי]
+סוג הדיווח: [סוג הדיווח]</pre>
+  </article>
+
+  <article class="prompt">
+    <h3>4. שלוש שורות תובנה לראש המייל</h3>
+    <p class="tags">סיכום · פלט: שלוש שורות · משתנים: [מדדי היום] ; [הקריאות לבדיקה]</p>
+    <p>יחליף את המשפט הקבוע שבראש המייל היום.</p>
+    <p class="muted">מה בודקים: שכל מספר בתובנות מופיע במדדים שנשלחו להנחיה. מספר שלא מופיע שם הוא סימן שהמודל המציא.</p>
+<pre>לפניך מדדי יום העבודה של מחלקת השירות, ורשימת הקריאות שצריך לבדוק.
+כתוב שלוש שורות למנהל הלקוחות:
+1. מה מצב היום במשפט אחד
+2. מה הדבר שהכי דורש טיפול
+3. מה כדאי לבדוק מחר
+השתמש רק במספרים שמופיעים בנתונים. אל תחשב אחוזים חדשים ואל תשווה לימים אחרים.
+בלי שמות של לקוחות. טון עסקי, בלי שבחים.
+המדדים: [מדדי היום]
+הקריאות לבדיקה: [הקריאות לבדיקה]</pre>
+  </article>
+
+  <article class="prompt">
+    <h3>5. תקלות חוזרות מול 30 הימים האחרונים</h3>
+    <p class="tags">ניתוח · פלט: טבלה · משתנים: [ביקורי 30 יום]</p>
+    <p>תיכנס אחרי חודש של נתונים ב-Service Visits. מוצאת אתרים שחוזרים אליהם שוב ושוב.</p>
+    <p class="muted">מה בודקים: להשוות את הספירה לסינון ידני של אותם 30 יום ב-Excel.</p>
+<pre>לפניך ביקורי שירות מ-30 הימים האחרונים.
+מצא אתרים שהיו בהם שני ביקורי תקלה או יותר.
+לכל אתר: מספר האתר ; כמה ביקורי תקלה ; האם באחד הביקורים נכתב שחסר חלק (כן/לא)
+מספר אתר הוא טקסט. שמור אותו בדיוק כפי שהוא, כולל אפסים בהתחלה.
+מיין מהאתר עם הכי הרבה ביקורים.
+הנתונים: [ביקורי 30 יום]</pre>
+  </article>
+
+  <article class="prompt">
+    <h3>6. הנחיית הבסיס לסוכן השאלות של המנכ"ל</h3>
+    <p class="tags">סוכן · Copilot Studio · פלט: תשובה קצרה</p>
+    <p>הסוכן ב-Teams ייבנה אחרון, רק כשהנתונים מאומתים. ההנחיה קובעת מה מותר לו לענות.</p>
+    <p class="muted">מה בודקים: לשאול שאלה שאין עליה נתונים, ולוודא שהסוכן אומר שאין לו מידע ולא ממציא.</p>
+<pre>אתה עוזר למנכ"ל של חברת שירות מיזוג אוויר, ועונה על שאלות על ביקורי הטכנאים.
+ענה רק מתוך טבלת הביקורים והקריאות שמחוברת אליך.
+אם אין בנתונים תשובה, אמור: "אין לי את המידע הזה בנתונים".
+לכל מספר בתשובה, ציין מאיזה תאריך הוא.
+ענה בעברית, בשלוש שורות לכל היותר, ואל תציע החלטות. רק הצג את מה שבנתונים.</pre>
+  </article>
+</section>
+
+<section aria-labelledby="h5s">
+  <p class="num">05</p>
+  <h2 id="h5s">תקלות שלמדתי מהן</h2>
+  <div class="lesson">
+    <h3>22 דוחות, אבל רק 20 ביקורים</h3>
+    <p>כשטכנאי פותח שני דוחות על אותו ביקור, החישוב הראשון ספר אותם כשני ביקורים, ואף סימן אותם כחפיפה בזמנים.</p>
+    <p class="learn">הלקח: לפני שסופרים, מגדירים מהי יחידה אחת. כמה דוחות באותו ביקור נספרים עכשיו כביקור אחד.</p>
+  </div>
+  <div class="lesson">
+    <h3>האפס שנעלם ממספר האתר</h3>
+    <p>מספרי אתרים מתחילים לפעמים באפס. כשהם נקראים כמספר, האפס נעלם וההצלבה מול המאסטר נכשלת בלי הודעת שגיאה.</p>
+    <p class="learn">הלקח: מזהה הוא טקסט, לא מספר. ההצלבה נעשית לפי מספר אתר מדויק כטקסט, ובדיקת אפסים מובילים נכנסה לבדיקות התקינות שבמייל.</p>
+  </div>
+  <div class="lesson">
+    <h3>ביטוי תקין שהעורך סירב לשמור</h3>
+    <p>ב-Flow 03 העורך של Power Automate פסל שוב ושוב ביטויים שכללו מחרוזת ריקה (''), גם כשהם היו נכונים.</p>
+    <p class="learn">הלקח: כשהכלי פוסל משהו תקין, מחפשים דרך אחרת לכתוב אותו. string(x) החליף את coalesce(x,'') והתהליך נשמר.</p>
+  </div>
+  <div class="lesson">
+    <h3>תכננתי AI, ובניתי קודם בלי</h3>
+    <p>תכננתי ש-AI יסווג את הערות הטכנאים כבר בפיילוט, אבל הפעלת AI מתוך Power Automate דורשת Credits בתשלום שלא היו זמינים בארגון.</p>
+    <p class="learn">הלקח: מערכת שאפשר לסמוך עליה קודמת ל-AI. הפיילוט עובד עם מילות מפתח, וה-AI ייכנס במקום אחד בתהליך בלי לשנות את השאר.</p>
+  </div>
+  <div class="lesson">
+    <h3>ה-AI מילא את מה שהטכנאי לא אמר</h3>
+    <p>בבדיקה של אפליקציית הדיווח, כשהטכנאי לא הזכיר חלקים, ה-AI כתב בעצמו "לא הוחלפו חלקים". השדה נראה מלא, אבל המידע הומצא.</p>
+    <p class="learn">הלקח: שדה ריק עדיף על שדה מנוחש. עכשיו, כשמשהו לא נאמר, האפליקציה שואלת את הטכנאי במקום לנחש.</p>
+    <h3>הטופס שלח, אבל הפניות לא הגיעו</h3>
+    <p>הטופס בדף הנחיתה הציג "הפנייה נשלחה", אבל הוא שלח את הנתונים כטקסט אחד (text/plain). Make קיבל ערך אחד במקום שדות של שם, טלפון ואימייל, ולכן פניות מהאתר לא נשמרו. גם המסנן "רישום חוזר" לא עבד אף פעם, כי התנאי שלו לא יכול היה להתקיים.</p>
+    <p class="learn">הלקח: "נשלח" בדפדפן לא אומר "התקבל" במערכת. הטופס שולח עכשיו שדות רגילים, ובדקתי פנייה חדשה ופנייה חוזרת מהדף החי עד שהמייל הגיע.</p>
+    <h3>הבוט ענה מידע ישן, והמשפטים התהפכו</h3>
+    <p>בוט הטלגרם קרא מסמך ידע ישן, ולכן תיאר את המערכת כמו שהייתה לפני השינויים. בנוסף, תשובה שנפתחה בשם באנגלית הוצגה בטלגרם משמאל לימין, והמשפטים בעברית התערבבו.</p>
+    <p class="learn">הלקח: בוט טוב רק כמו מסמך הידע שלו, וצריך לבדוק את התשובה במקום שבו הלקוח קורא אותה. הבוט קורא עכשיו את המסמך המעודכן, וההנחיות שלו דורשות לפתוח כל תשובה במילה בעברית.</p>
+    <div class="tgshots"><figure><a href="img/telegram/tg-before-fix.png"><img class="tgimg" src="img/telegram/tg-before-fix.png" alt="לפני התיקון: תשובה בטלגרם שנפתחת בשם באנגלית, וסדר המילים בעברית מתערבב"></a><figcaption>לפני: התשובה נפתחת באנגלית והסדר מתבלבל</figcaption></figure><figure><a href="img/telegram/tg-after-fix.png"><img class="tgimg" src="img/telegram/tg-after-fix.png" alt="אחרי התיקון: שלוש תשובות בטלגרם, כל אחת נפתחת במילה בעברית ומוצגת מימין לשמאל"></a><figcaption>אחרי: כל תשובה נפתחת בעברית</figcaption></figure></div>
+  </div>
+</section>
+
+<section aria-labelledby="h6s">
+  <p class="num">06</p>
+  <h2 id="h6s">אחריות</h2>
+  <div class="cards">
+    <article class="card">
+      <h3>נגישות</h3>
+      <p>לדף הנחיתה יש תפריט נגישות, ניווט במקלדת, דילוג לתוכן והצהרת נגישות. בדקתי ידנית כל אפשרות בתפריט: הגדלת טקסט, הגברת ניגודיות, הדגשת קישורים, הפחתת תנועה ואיפוס. לא נעשתה בדיקה עם קורא מסך, וההצהרה אומרת זאת במפורש.</p>
+      <p class="more"><a href="img/accessibility/menu.png">תפריט הנגישות</a><a href="img/accessibility/statement-1.png">הצהרת הנגישות</a></p>
+    </article>
+    <article class="card">
+      <h3>פרטיות</h3>
+      <p>נתוני השירות לא יוצאים מ-Microsoft 365 של החברה, ולכן הם לא עוברים דרך Make. Make מטפל רק בפניות מהטופס הציבורי. בטופס יש הודעת פרטיות וקישור ל<a class="golink" href="https://pazh28barak.github.io/adar-service-ai/privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות ↗</a>. לפי המדיניות, פרטים מהטופס נמחקים בתוך 30 יום (המחיקה ידנית, אין לה אוטומציה). שני הבוטים יודעים להפנות לשם, והתשובה נבדקה גם בטלגרם (<a href="img/telegram/tg-privacy.png">צילום השיחה</a>). בדף הזה כל השמות, האתרים והלקוחות בדויים.</p>
+      <p><b>מיפוי המידע:</b> מיפיתי כל שדה בטופס ובכמה מקומות הוא נשמר: הגיליון, Gmail, היסטוריית ההרצות של Make, ה-Data store והבוט. אחר כך מחקתי פניית בדיקה אחת מהגיליון, מה-Data store ומ-Gmail. הממצא: גם אחרי המחיקה נשארו עותקים בהיסטוריית הגרסאות של הגיליון ובהיסטוריית ההרצות של Make, שנמחקת לבד אחרי כמה ימים. הטבלה ומסמך המדיניות נמצאים בתיקיית ההגשה.</p>
+    </article>
+    <article class="card">
+      <h3>שקיפות</h3>
+      <p>רכיב השיחה עונה רק מתוך מסמך הידע, ומבדיל בין נבדק, בפיתוח ומתוכנן. בכל מקום כתוב שה-AI עוד לא פעיל בתהליך. הבוט מציג את עצמו כ-AI.</p>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="h7s">
+  <p class="num">07</p>
+  <h2 id="h7s">לראות את זה באוויר</h2>
+  <div class="btns">
+    <a class="btn" href="https://pazh28barak.github.io/adar-service-ai/">דף הנחיתה</a>
+    <a class="btn" href="https://pazh28barak.github.io/adar-service-ai/adar-service-ai-intro.mp4">סרטון ההיכרות</a>
+    <a class="btn" href="https://drive.google.com/file/d/1nVh8uiSy5wEzrjWQQ1QfM2nBZzreFsOi/view">המצגת</a>
+    <a class="btn" href="https://adar-service-flow.base44.app">אפליקציית הדיווח</a>
+    <a class="btn" href="https://datastudio.google.com/reporting/c628d610-cecf-47ce-ac40-e2f6ae231e95">הדשבורד</a>
+    <a class="btn" href="https://t.me/AdarServiceAIbot">בוט הטלגרם</a>
+    <a class="btn" href="https://pazh28barak.github.io/adar-service-ai/live-dashboard.html">מסך המעקב החי (הדמיה)</a>
+    <a class="btn" href="https://pazh28barak.github.io/adar-service-ai/privacy.html">מדיניות הפרטיות</a>
+  </div>
+  <p class="muted">אין קישור למערכת עצמה, כי היא רצה בתוך Microsoft 365 של החברה. המייל והתהליכים מוצגים בצילומים בחלק 04.</p>
+</section>
+
+<section aria-labelledby="h8s">
+  <p class="num">08</p>
+  <h2 id="h8s">מה הייתי משנה</h2>
+  <p>הדבר הראשון שהייתי משנה הוא האפיון. הייתי משקיעה בו יותר זמן בהתחלה, ומראה למנהל את התוצר הסופי שהוא יקבל עוד לפני שבונים משהו, גם אם זו רק תמונה של המייל ולא מערכת אמיתית. המנהל היה מתקן אותה ואומר מה חסר לו ומה מיותר, וכשמתחילים לבנות, בונים משהו שהוא כבר ראה, תיקן ואישר. כך חוסכים סבבי תיקונים אחרי שהמערכת כבר בנויה.</p>
+  <p>ותוך כדי העבודה הבנתי שהבעיה האמיתית היא לא רק הסיכום היומי, אלא ניתוח הנתונים בשטח. טכנאי צריך לדעת איפה הוא נמצא, לראות את התקלות הפתוחות הקרובות אליו, ולדעת אם יש ברכב את החלק שהוא צריך. לכן הייתי בונה כבר בהתחלה הדמיה של המוצר הסופי כולו: הדשבורד, מפת הרכבים והתקלות, ובוט השאלות. גם אם הכול בנתוני דמה, הייתי מציגה אותה למנהל, ועושה את האפיון מחדש סביב מה שהוא באמת צריך.</p>
+  <p>הייתי גם בודקת את הרישוי כבר בשבוע הראשון: אילו רישיונות ו-Credits של AI זמינים בארגון. בפרויקט הזה הפעלת AI מתוך Power Automate דרשה Credits בתשלום שלא היו זמינים, ולכן הפיילוט נבנה בלי AI.</p>
+  <p>ובנוסף, הייתי מבקשת מוקדם יותר ממפתח המערכת הפנימית שישלח את הדוח היומי אוטומטית במייל, כדי לוותר על ההעלאה הידנית.</p>
+</section>
+
+</main>
+<footer class="wrap">Adar Service AI · פרויקט גמר בקורס מיישמי AI ואוטומציה · פז ברק</footer>
+<div id="lb" class="fit" hidden role="dialog" aria-modal="true" aria-label="תמונה בגודל מלא"><div id="lbBar"><button type="button" id="lbClose">סגירה ✕</button><button type="button" id="lbIn" aria-label="הגדלה">הגדלה +</button><button type="button" id="lbOut" aria-label="הקטנה">הקטנה −</button><button type="button" id="lbFit">התאמה למסך</button><button type="button" id="lbFs">מסך מלא ⛶</button><span class="hint">לחיצה על התמונה מגדילה. Esc סוגר</span></div><div id="lbWrap"><img id="lbImg" alt=""></div></div>
+<script>
+(function(){
+var lb=document.getElementById('lb'),im=document.getElementById('lbImg'),cl=document.getElementById('lbClose'),last=null;
+var z=1;function fit(){z=1;lb.classList.add('fit');im.style.width='';}
+function zoom(f){var w=im.naturalWidth||im.width;var wr=document.getElementById('lbWrap');var cur=lb.classList.contains('fit')?Math.min(wr.clientWidth/w,wr.clientHeight/(im.naturalHeight||im.height)):z;z=Math.min(4,Math.max(.25,cur*f));lb.classList.remove('fit');im.style.width=Math.round(w*z)+'px';}
+function open(src,alt){im.src=src;im.alt=alt||'';fit();lb.hidden=false;last=document.activeElement;cl.focus();}
+im.addEventListener('click',function(e){e.stopPropagation();if(lb.classList.contains('fit'))zoom(2);else fit();});
+document.getElementById('lbIn').addEventListener('click',function(){zoom(1.4);});
+document.getElementById('lbOut').addEventListener('click',function(){zoom(1/1.4);});
+document.getElementById('lbFit').addEventListener('click',fit);
+document.getElementById('lbFs').addEventListener('click',function(){if(document.fullscreenElement){document.exitFullscreen();}else if(lb.requestFullscreen){lb.requestFullscreen();}});
+function close(){if(document.fullscreenElement)document.exitFullscreen();lb.hidden=true;im.src='';if(last)last.focus();}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href]');
+  var img=e.target.closest('img.shotimg');
+  if(a&&/\.(png|jpe?g)$|^data:image/i.test(a.getAttribute('href'))){e.preventDefault();var i=a.querySelector('img');open(a.getAttribute('href'),i?i.alt:a.textContent);return;}
+  if(a&&a.classList.contains('live'))return;
+  if(img){open(img.src,img.alt);}
+});
+document.querySelectorAll('img.shotimg').forEach(function(i){if(!i.closest('a')){i.tabIndex=0;i.setAttribute('role','button');i.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i.src,i.alt);}});}});
+cl.addEventListener('click',close);
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.id==='lbWrap')close();});
+document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='+'||e.key==='=')zoom(1.4);if(e.key==='-')zoom(1/1.4);if(e.key==='0')fit();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close();});
+})();
+</script>
+<script id="v2js">
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var hero=$('header.hero'),secs=$$('main>section');
+if(!hero||secs.length<8)return;
+var C=[
+ {id:'overview',t:'במבט אחד',m:2,say:'מי אני, מה אדר עושה, ושלוש הבעיות בקצרה.'},
+ {id:'problem',t:'הבעיה',m:3,say:'שלוש הבעיות, ואז ההשוואה: 22 שורות מול מייל אחד.'},
+ {id:'solution',t:'הפתרון',m:2,say:'שלושת ה-Flows, ומה המצב של כל רכיב היום.'},
+ {id:'architecture',t:'הארכיטקטורה',m:2,say:'ללחוץ על מסלול ולהראות אילו כלים משרתים אותו.'},
+ {id:'built',t:'מה בניתי',m:7,say:'לסנן לפי בעיה ולפתוח את התוצרים החיים: אפליקציה, מסך המעקב, הבוט.'},
+ {id:'lessons',t:'תקלות שלמדתי',m:2,say:'שתיים-שלוש תקלות, ומה למדתי מכל אחת.'},
+ {id:'responsibility',t:'אחריות',m:2,say:'נגישות, פרטיות (המחיקה בפועל) ושקיפות.'},
+ {id:'live',t:'באוויר',m:1,say:'הקישורים לכל מה שאפשר לנסות.'},
+ {id:'change',t:'מה הייתי משנה',m:1,say:'אפיון מוקדם, ובדיקת רישוי בשבוע הראשון.'}
+];
+var els=[hero].concat(secs.slice(0,8));
+els.forEach(function(el,i){el.id='c-'+C[i].id;el.classList.add('chap');});
+document.body.classList.add('ready');
+
+/* top bar */
+var logo=$('.logos img',hero);
+var top=document.createElement('div');top.id='v2top';
+top.innerHTML='<div class="row"><a class="brand" href="#overview"><img alt="" src="'+(logo?logo.getAttribute('src'):'')+'"><span>דף הפרויקט</span></a><div class="sp"></div><span class="pos" id="v2pos"></span><button type="button" id="v2pres" aria-pressed="false" title="מראה זמן מומלץ לכל פרק ושעון">מצב הצגה</button></div><nav aria-label="פרקי הדף"><ol id="v2steps"></ol></nav><div id="v2bar"><i></i></div>';
+document.body.insertBefore(top,document.body.firstChild.nextSibling);
+var ol=$('#v2steps',top);
+C.forEach(function(c,i){var li=document.createElement('li');li.innerHTML='<a href="#'+c.id+'"><span class="n">'+(i||'★')+'</span><span class="lab">'+c.t+'</span><span class="t">'+c.m+'′</span></a>';ol.appendChild(li);});
+
+/* chapter heads + prev/next */
+els.forEach(function(el,i){
+ if(i>0){
+  var h2=$('h2',el),num=$('.num',el);
+  var head=document.createElement('div');head.className='chead';
+  head.innerHTML='<div class="big">'+String(i).padStart(2,'0')+'</div><div class="ttl"><p class="of">פרק '+i+' מתוך 8</p></div><div class="say"><b>מה להגיד ('+C[i].m+' דק׳):</b> '+C[i].say+'</div>';
+  el.insertBefore(head,el.firstChild);$('.ttl',head).appendChild(h2);if(num)num.remove();
+ }
+ var nav=document.createElement('div');nav.className='v2nav';
+ var p=C[i-1],n=C[i+1];
+ nav.innerHTML=(p?'<a class="prev" href="#'+p.id+'"><small>→ הקודם</small><b>'+p.t+'</b></a>':'')+(n?'<a class="next" href="#'+n.id+'"><small>הבא ←</small><b>'+n.t+'</b></a>':'<a class="next" href="#overview"><small>חזרה להתחלה</small><b>במבט אחד</b></a>');
+ var host=i===0?$('.wrap',el):el;host.appendChild(nav);
+ var k=document.createElement('p');k.className='keys';k.innerHTML='אפשר לעבור בין הפרקים עם <kbd>←</kbd> <kbd>→</kbd>';host.appendChild(k);
+});
+
+/* overview extras */
+var hw=$('.wrap',hero),flow=$('.flow.three',hero);
+var kp=document.createElement('div');
+kp.innerHTML='<div class="ovk" role="list"><div role="listitem"><strong>22</strong><span>דוחות ביום אחד</span></div><div role="listitem"><strong>20</strong><span>ביקורים בפועל</span></div><div role="listitem"><strong>6</strong><span>טכנאים בשטח</span></div><div role="listitem" class="hot"><strong>3</strong><span>קריאות שדרשו טיפול</span></div></div><p class="ovsrc">המספרים מהדוח האמיתי של 02.11.2025, ונבדקו מול ספירה ידנית.</p>';
+hw.insertBefore(kp,flow);
+var go=['solution','built','built'];
+$$('li',flow).forEach(function(li,i){var s=document.createElement('span');s.className='go2';s.textContent=i===2?'לראות את מסך המעקב ←':'לראות איך זה עובד ←';li.appendChild(s);li.tabIndex=0;li.setAttribute('role','link');
+ var f=function(){if(i===2){pendingTab='final';}else if(i===1){pendingFilter='p2';}location.hash=go[i];};
+ li.addEventListener('click',f);li.addEventListener('keydown',function(e){if(e.key==='Enter'){f();}});});
+var st=document.createElement('div');st.className='ovstart';st.innerHTML='<a href="#problem">להתחיל מהבעיה ←</a><a class="sec" href="#live">ישר לקישורים החיים</a>';
+hw.insertBefore(st,$('.v2nav',hw));
+var map=document.createElement('div');map.className='ovmap';
+map.innerHTML='<h3>מפת הדף</h3><div class="ovgrid">'+C.slice(1).map(function(c,i){return '<a href="#'+c.id+'"><span class="n">'+String(i+1).padStart(2,'0')+'</span><b>'+c.t+'</b></a>';}).join('')+'</div>';
+var heroNav=$('.v2nav',hw),heroKeys=$('.keys',hw);
+hero.appendChild(map);map.appendChild(heroNav);map.appendChild(heroKeys);
+
+/* architecture: paths */
+var arch=els[3],tb=$('table',arch);
+if(tb){
+ var P={
+  all:{t:'הכול',n:''},
+  mail:{t:'המייל היומי (בעיה 1)',r:['קליטה','אוטומציה','נתונים','הפצה','עבודה עם AI','תכנון'],n:'הדוח היומי עולה לתיקייה, שלושה Flows מעבדים אותו, ומייל אחד מגיע למנהל. הכול בתוך Microsoft 365 של החברה.'},
+  field:{t:'הדיווח מהשטח (בעיות 2 ו-3)',r:['דיווח מהשטח','ניתוח','נתונים'],n:'הטכנאי מדווח בקול באפליקציה, הדוחות נכנסים לטבלה אחת, ומשם לדשבורד ובהמשך למסך המעקב.'},
+  sales:{t:'דף הנחיתה והבוטים',r:['ממשק','פניות מהדף','שיחה','בוט ללקוחות','תוכן'],n:'הצד שמציג את המוצר: דף נחיתה, טופס שמחובר ל-Make, בוט שיחה, בוט טלגרם, סרטון ומצגת.'}
+ };
+ var rows=$$('tbody tr',tb);
+ var bar=document.createElement('div');bar.className='chips';bar.innerHTML='<span class="lbl">להציג מסלול:</span>';
+ var note=document.createElement('p');note.className='pathnote';note.textContent='בחרו מסלול כדי לראות אילו כלים משרתים אותו.';
+ Object.keys(P).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=P[k].t;b.setAttribute('aria-pressed',k==='all');b.dataset.k=k;bar.appendChild(b);});
+ bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('button',bar).forEach(function(x){x.setAttribute('aria-pressed',x===b)});var p=P[b.dataset.k];
+  rows.forEach(function(r){var name=r.cells[0].textContent.trim();var on=!p.r||p.r.indexOf(name)>-1;r.classList.toggle('dim',!on);r.classList.toggle('hit',!!p.r&&on);});
+  note.textContent=p.n||'בחרו מסלול כדי לראות אילו כלים משרתים אותו.';});
+ var tw=tb.closest('.tw')||tb;tw.parentNode.insertBefore(bar,tw);tw.parentNode.insertBefore(note,tw);
+}
+
+/* built: sub tabs + filter */
+var built=els[4],pendingTab=null,pendingFilter=null,tabsApi=null,filterApi=null;
+(function(){
+ var h3s=$$(':scope>h3',built);if(h3s.length<2)return;
+ var groups=[{k:'built',t:'התוצרים',start:$('.cards',built)},{k:'final',t:'איך המוצר ייראה בסוף',start:h3s[0]},{k:'prompts',t:'ספריית ההנחיות ל-AI',start:h3s[1]}];
+ var kids=[].slice.call(built.children),endNav=$('.v2nav',built);
+ var panels=groups.map(function(g){var d=document.createElement('div');d.className='subpanel';d.id='sp-'+g.k;d.setAttribute('role','tabpanel');return d;});
+ var cur=-1;
+ kids.forEach(function(el){groups.forEach(function(g,i){if(el===g.start)cur=i;});if(cur>-1&&el!==endNav&&!el.classList.contains('keys'))panels[cur].appendChild(el);});
+ var tabs=document.createElement('div');tabs.className='subtabs';tabs.setAttribute('role','tablist');
+ groups.forEach(function(g,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=g.t;b.dataset.i=i;tabs.appendChild(b);});
+ built.insertBefore(tabs,endNav);panels.forEach(function(p){built.insertBefore(p,endNav);});
+ function sel(i){$$('button',tabs).forEach(function(b,j){b.setAttribute('aria-selected',i===j)});panels.forEach(function(p,j){p.hidden=i!==j});}
+ tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)sel(+b.dataset.i);});
+ sel(0);tabsApi=function(k){groups.forEach(function(g,i){if(g.k===k)sel(i)})};
+ // filter chips on the first card grid
+ var F={all:'הכול',plan:'תכנון',p1:'בעיה 1: המייל',p2:'בעיה 2: הדיווח',sales:'דף נחיתה, בוטים ותוכן'};
+ var M={'דף התכנון':'plan','אפיון':'plan','תרשים':'plan','Flow':'p1','המייל':'p1','אפליקציית':'p2','הדשבורד':'p2','דף הנחיתה':'sales','תרחיש':'sales','בוט':'sales','הסרטון':'sales'};
+ var cards=$$('.card',panels[0]);
+ cards.forEach(function(c){var t=($('h3',c)||{}).textContent||'';c.dataset.g='';Object.keys(M).some(function(w){if(t.indexOf(w)===0){c.dataset.g=M[w];return true}});});
+ var fb=document.createElement('div');fb.className='chips';fb.innerHTML='<span class="lbl">לסנן:</span>';
+ Object.keys(F).forEach(function(k){var n=k==='all'?cards.length:cards.filter(function(c){return c.dataset.g===k}).length;var b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('aria-pressed',k==='all');b.innerHTML=F[k]+'<span class="c">'+n+'</span>';fb.appendChild(b);});
+ function filt(k){$$('button',fb).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.k===k)});cards.forEach(function(c){c.classList.toggle('hide',k!=='all'&&c.dataset.g!==k)});}
+ fb.addEventListener('click',function(e){var b=e.target.closest('button');if(b)filt(b.dataset.k);});
+ var grid=$('.cards',panels[0]);grid.parentNode.insertBefore(fb,grid);filterApi=filt;
+})();
+
+/* routing */
+var ids=C.map(function(c){return c.id}),links=$$('a',ol),barI=$('#v2bar i'),pos=$('#v2pos');
+function show(){
+ var h=location.hash.replace('#','');var i=ids.indexOf(h);
+ if(i<0){var t=h&&document.getElementById(h);var ch=t&&t.closest&&t.closest('.chap');i=ch?els.indexOf(ch):0;}
+ els.forEach(function(el,j){el.classList.toggle('on',j===i)});
+ links.forEach(function(a,j){a.classList.toggle('on',j===i);a.classList.toggle('done',j<i);if(j===i){a.setAttribute('aria-current','step');a.scrollIntoView({block:'nearest',inline:'center'});}else a.removeAttribute('aria-current');});
+ barI.style.width=(i/(C.length-1)*100)+'%';
+ pos.textContent=i?('פרק '+i+' מתוך 8 · '+C[i].t):'סקירה';
+ document.title=(i?C[i].t+' · ':'')+'Adar Service AI · דף הפרויקט';
+ if(ids[i]==='built'){if(pendingTab&&tabsApi)tabsApi(pendingTab);if(pendingFilter&&filterApi)filterApi(pendingFilter);pendingTab=pendingFilter=null;}
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);show();
+document.addEventListener('keydown',function(e){
+ if(e.target.closest('input,textarea,select,video')||e.altKey||e.ctrlKey||e.metaKey)return;
+ var lb=document.getElementById('lb');if(lb&&!lb.hidden)return;
+ var i=els.indexOf($('.chap.on'));
+ if(e.key==='ArrowLeft'&&i<C.length-1){location.hash=ids[i+1];}
+ if(e.key==='ArrowRight'&&i>0){location.hash=ids[i-1];}
+});
+
+/* presenter mode: suggested minutes (total 22) + timer */
+var pb=$('#v2pres'),tm=document.createElement('div');tm.id='v2timer';tm.innerHTML='<span>זמן:</span><b id="v2t">00:00</b><span>מתוך 22:00</span><button type="button" id="v2tr">איפוס</button>';document.body.appendChild(tm);
+var t0=null,iv=null;
+function tick(){var s=Math.floor((Date.now()-t0)/1000),el=$('#v2t');el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');el.classList.toggle('over',s>22*60);}
+pb.addEventListener('click',function(){var on=!document.body.classList.contains('pres');document.body.classList.toggle('pres',on);pb.setAttribute('aria-pressed',on);if(on){t0=Date.now();tick();iv=setInterval(tick,1000);}else clearInterval(iv);});
+$('#v2tr').addEventListener('click',function(){t0=Date.now();tick();});
+})();
+
+</script>
+</body>
+</html>
