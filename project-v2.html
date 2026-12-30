@@ -695,9 +695,7 @@ els.forEach(function(el,i){
 
 /* overview extras */
 var hw=$('.wrap',hero),flow=$('.flow.three',hero);
-var kp=document.createElement('div');
-kp.innerHTML='<div class="ovk" role="list"><div role="listitem"><strong>22</strong><span>דוחות ביום אחד</span></div><div role="listitem"><strong>20</strong><span>ביקורים בפועל</span></div><div role="listitem"><strong>6</strong><span>טכנאים בשטח</span></div><div role="listitem" class="hot"><strong>3</strong><span>קריאות שדרשו טיפול</span></div></div><p class="ovsrc">המספרים מהדוח האמיתי של 02.11.2025, ונבדקו מול ספירה ידנית.</p>';
-hw.insertBefore(kp,flow);
+
 var go=['solution','built','built'];
 $$('li',flow).forEach(function(li,i){var s=document.createElement('span');s.className='go2';s.textContent=i===2?'לראות את מסך המעקב ←':'לראות איך זה עובד ←';li.appendChild(s);li.tabIndex=0;li.setAttribute('role','link');
  var f=function(){if(i===2){pendingTab='final';}else if(i===1){pendingFilter='p2';}location.hash=go[i];};
